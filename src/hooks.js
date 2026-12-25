@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 
 export const useBrowserEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -22,11 +23,10 @@ export function useNight() {
   useEffect(() => { setNight(document.documentElement.dataset.theme === 'night'); }, []);
   const toggle = useCallback(() => {
     const root = document.documentElement, next = root.dataset.theme !== 'night';
-    root.classList.add('turning');
-    root.dataset.theme = next ? 'night' : 'day';
-    setTimeout(() => root.classList.remove('turning'), 800);
     try { localStorage.setItem('view', next ? 'night' : 'day'); } catch { /* private window */ }
-    setNight(next);
+    const turn = () => { root.dataset.theme = next ? 'night' : 'day'; flushSync(() => setNight(next)); };
+    if (document.startViewTransition && !prefersCalm()) document.startViewTransition(turn);
+    else turn();
   }, []);
   return [night, toggle];
 }

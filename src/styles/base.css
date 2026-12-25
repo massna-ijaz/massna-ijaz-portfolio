@@ -50,7 +50,8 @@
 /* ---------- foundations ---------- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 3.6rem; scrollbar-color: var(--soft) var(--ground); }
-html.turning, html.turning * { transition: background-color .7s, color .7s, border-color .7s, stroke .7s !important; }
+/* Day and night: the browser fades one finished picture of the page into the other. */
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .65s; animation-timing-function: ease-in-out; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 Overpass, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
 h1, h2, h3, p, ul, ol, figure, fieldset, pre { margin: 0; padding: 0; border: 0; min-width: 0; }
 ul, ol { list-style: none; }
