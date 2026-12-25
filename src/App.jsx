@@ -1,5 +1,6 @@
 import Hero from './components/Hero.jsx';
 import Nav from './components/Nav.jsx';
+import Publication from './components/Publication.jsx';
 import Research from './components/Research.jsx';
 import { useNight } from './hooks.js';
 
@@ -12,6 +13,7 @@ export default function App() {
       <main>
         <Hero night={night} />
         <Research />
+        <Publication />
       </main>
     </>
   );
