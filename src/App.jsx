@@ -1,3 +1,13 @@
+import Nav from './components/Nav.jsx';
+import { useNight } from './hooks.js';
+
 export default function App() {
-  return <h1>Massna Ijaz</h1>;
+  const [night, toggle] = useNight();
+  return (
+    <>
+      <a className="skip" href="#research">Skip to research</a>
+      <Nav night={night} onToggle={toggle} />
+      <main />
+    </>
+  );
 }
