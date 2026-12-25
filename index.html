@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0C2233">
-<title>Massna Ijaz</title>
 <script>
 // Runs before the first paint: mark that scripts work, and bring back the visitor's day or night choice.
 document.documentElement.classList.add('js');
 try { if (localStorage.getItem('view') === 'night') document.documentElement.dataset.theme = 'night'; } catch (e) {}
 </script>
+<!-- The title, the search description and the rest of the head come from src/data/content.js through scripts/seo.mjs. -->
 </head>
 <body>
 <div id="root"><!--app--></div>

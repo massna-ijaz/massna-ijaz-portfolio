@@ -1,0 +1,96 @@
+// Gives search engines and link previews what they need, from the same text as the page.
+import { readFileSync } from 'node:fs';
+import { person, projects, publication, seo } from '../src/data/content.js';
+
+const NAME = `${person.first} ${person.last}`;
+
+// Vercel tells every build which domain the site lives on, so the address is right from the
+// first deploy and follows a new domain by itself. On another host, set SITE_URL.
+function address() {
+  const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+  if (!host) return '';
+  const { href } = new URL(/^https?:/.test(host) ? host : `https://${host}`);
+  return href.endsWith('/') ? href : `${href}/`;
+}
+
+// schema.org data: who this is, what he published and what he built.
+function facts(url) {
+  const me = { '@id': `${url}#massna-ijaz` }, image = url && `${url}massna-ijaz.jpg`;
+  const journal = { '@type': 'Periodical', name: publication.journal };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last,
+        ...(url && { url, image }), email: `mailto:${person.email}`, jobTitle: seo.job, description: seo.description,
+        affiliation: { '@type': 'CollegeOrUniversity', name: seo.university },
+        address: { '@type': 'PostalAddress', addressRegion: seo.region, addressCountry: seo.country },
+        knowsAbout: seo.topics, sameAs: person.links.map((l) => l.url),
+      },
+      { '@type': 'WebSite', '@id': `${url}#site`, name: NAME, inLanguage: 'en', publisher: me, ...(url && { url }) },
+      {
+        '@type': 'ProfilePage', '@id': `${url}#page`, name: seo.title, description: seo.description, inLanguage: 'en',
+        isPartOf: { '@id': `${url}#site` }, mainEntity: me, ...(url && { url, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } }),
+      },
+      {
+        '@type': 'ScholarlyArticle', headline: publication.title, name: publication.title, url: publication.url, datePublished: publication.published,
+        author: publication.people.map((name) => (name === NAME ? me : { '@type': 'Person', name })), pagination: publication.pages,
+        identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: publication.doi },
+        isPartOf: { '@type': 'PublicationIssue', issueNumber: publication.issue, isPartOf: { '@type': 'PublicationVolume', volumeNumber: publication.volume, isPartOf: journal } },
+      },
+      ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
+    ],
+  };
+}
+
+const meta = (name, content) => ({ tag: 'meta', attrs: { [name.includes(':') && !name.startsWith('twitter') ? 'property' : 'name']: name, content } });
+const link = (attrs) => ({ tag: 'link', attrs });
+
+export default function seoPlugin({ single = false } = {}) {
+  const url = single ? '' : address();
+  return {
+    name: 'seo',
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, { bundle }) {
+        const font = !single && Object.keys(bundle ?? {}).find((f) => f.endsWith('.woff2'));
+        return [
+          { tag: 'title', children: seo.title },
+          meta('description', seo.description),
+          meta('author', NAME),
+          meta('robots', 'index, follow, max-image-preview:large'),
+          ...(seo.google ? [meta('google-site-verification', seo.google)] : []),
+          ...(font ? [link({ rel: 'preload', href: `/${font}`, as: 'font', type: 'font/woff2', crossorigin: '' })] : []),
+          ...(single
+            ? [link({ rel: 'icon', href: `data:image/svg+xml,${encodeURIComponent(readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8').trim())}` })]
+            : [link({ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }), link({ rel: 'icon', href: '/favicon.png', sizes: '96x96', type: 'image/png' }), link({ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' })]),
+          meta('og:type', 'profile'),
+          meta('og:site_name', NAME),
+          meta('og:title', seo.title),
+          meta('og:description', seo.description),
+          meta('og:locale', 'en_US'),
+          meta('profile:first_name', person.first),
+          meta('profile:last_name', person.last),
+          meta('twitter:card', 'summary_large_image'),
+          ...(url
+            ? [
+              link({ rel: 'canonical', href: url }),
+              meta('og:url', url),
+              meta('og:image', `${url}massna-ijaz.jpg`),
+              meta('og:image:width', '1200'),
+              meta('og:image:height', '630'),
+              meta('og:image:alt', seo.picture),
+            ]
+            : []),
+          { tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(facts(url)).replaceAll('<', '\\u003c') },
+        ].map((t) => ({ ...t, injectTo: 'head' }));
+      },
+    },
+    generateBundle() {
+      if (single) return;
+      const file = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
+      file('robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`);
+      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+    },
+  };
+}

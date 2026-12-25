@@ -15,6 +15,20 @@ export const person = {
   cv: null,
 };
 
+// What search engines and link previews show.
+export const seo = {
+  title: 'Massna Ijaz, Computer Vision Researcher in Remote Sensing',
+  description: 'Massna Ijaz is a computer science student at the University of Gujrat, Pakistan. He researches deep learning for remote sensing and medical images.',
+  job: 'Computer vision researcher',
+  university: 'University of Gujrat',
+  region: 'Punjab',
+  country: 'PK',
+  topics: ['Computer vision', 'Remote sensing', 'Deep learning', 'Image classification', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation'],
+  picture: 'Massna Ijaz in front of a drawn aerial landscape, with a square lens that shows part of it in infrared',
+  // The code Google Search Console gives you under "HTML tag", for example: google: 'AbC123...'
+  google: null,
+};
+
 export const hero = {
   lead: 'I study how neural networks read images taken from above, and how to keep them accurate without making them huge.',
   now: "I am a final-year computer science student at the University of Gujrat, Pakistan. I am looking for a funded master's or research position in computer vision from autumn 2027.",
@@ -87,6 +101,10 @@ export const networks = [
 ];
 
 export const publication = {
+  doi: '10.71146/kjmr713',
+  journal: 'Kashf Journal of Multidisciplinary Research',
+  volume: 2, issue: 12, pages: '198-221', published: '2025-12',
+  people: ['Irfan Ali', 'Zaheer Ahmed', 'Massna Ijaz', 'Faisal Rehman', 'Rizwan Hameed', 'Junaid Akbar'],
   title: 'A systematic literature review of agentic AI systems for autonomous prevention, detection, and mitigation of cyber attacks in critical infrastructure',
   authors: 'Irfan Ali, Zaheer Ahmed, **Massna Ijaz**, Faisal Rehman, Rizwan Hameed, Junaid Akbar. Kashf Journal of Multidisciplinary Research, volume 2, issue 12, pages 198 to 221, December 2025.',
   about: 'We reviewed 25 studies, following PRISMA 2020, on AI agents that defend power grids, factories and farms, and sorted them by the NIST Cybersecurity Framework 2.0. Most reported results still come from simulation, so testing in the field is the main gap.',
