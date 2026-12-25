@@ -1,4 +1,5 @@
 import { research } from '../data/content.js';
+import AttentionFigure from './AttentionFigure.jsx';
 import FusionFigure from './FusionFigure.jsx';
 import Rich from './Rich.jsx';
 
@@ -23,6 +24,7 @@ export default function Research() {
         <p>{research.intro}</p>
       </div>
       <Study data={research.fusion}><FusionFigure /></Study>
+      <Study data={research.attention}><AttentionFigure /></Study>
     </section>
   );
 }
