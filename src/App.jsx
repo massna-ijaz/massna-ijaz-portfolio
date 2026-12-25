@@ -1,3 +1,4 @@
+import Background from './components/Background.jsx';
 import Hero from './components/Hero.jsx';
 import Nav from './components/Nav.jsx';
 import Projects from './components/Projects.jsx';
@@ -16,6 +17,7 @@ export default function App() {
         <Research />
         <Publication />
         <Projects />
+        <Background />
       </main>
     </>
   );
