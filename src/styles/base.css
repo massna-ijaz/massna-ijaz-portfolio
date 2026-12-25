@@ -1,0 +1,124 @@
+@font-face {
+  font-family: Overpass;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/overpass.woff2') format('woff2');
+}
+
+/* ---------- colours: the false-colour palette of a satellite image ---------- */
+:root {
+  color-scheme: light;
+  --ground: #f3f7f7;
+  --panel: #dce6e7;
+  --panel-line: #a9bdc2;
+  --ink: #0c2233;
+  --soft: #43596a;
+  --line: #b9c9cd;
+  --red: #c2154a;
+  --red-dark: #9e0f3b;
+  --mark: #c2154a;      /* underlines and focus rings on the ground colour */
+  --pink: #f4a6b8;
+  --cyan: #5fb3bf;
+  --wheat: #e3c878;
+  --bar: #0c2233;       /* navigation and lens controls */
+  --band: #0c2233;      /* the publication */
+  --band-soft: #17374b;
+  --on-dark: #c9d8de;
+  --hatch-a: #c8d6d9;
+  --hatch-b: #d4e0e2;
+  --pad: clamp(1.25rem, 5vw, 5rem);
+  --out: cubic-bezier(.16, 1, .3, 1);
+}
+[data-theme='night'] {
+  color-scheme: dark;
+  --ground: #0b1b29;
+  --panel: #14293a;
+  --panel-line: #34526a;
+  --ink: #eaf2f4;
+  --soft: #a9beca;
+  --line: #2b4659;
+  --red: #cd1f55;
+  --red-dark: #e0366b;
+  --mark: #f4a6b8;
+  --bar: #06121d;
+  --band: #17374b;
+  --band-soft: #0f293b;
+  --hatch-a: #1a3346;
+  --hatch-b: #1f3a4e;
+}
+
+/* ---------- foundations ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 3.6rem; scrollbar-color: var(--soft) var(--ground); }
+html.turning, html.turning * { transition: background-color .7s, color .7s, border-color .7s, stroke .7s !important; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.125rem/1.6 Overpass, system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+h1, h2, h3, p, ul, ol, figure, fieldset, pre { margin: 0; padding: 0; border: 0; min-width: 0; }
+ul, ol { list-style: none; }
+a { color: inherit; text-decoration-color: var(--mark); text-decoration-thickness: 2px; text-underline-offset: .22em; transition: color .15s; }
+a:hover { color: var(--mark); }
+button { font: inherit; color: inherit; cursor: pointer; }
+canvas, img { display: block; }
+b { font-weight: 750; }
+::selection { background: var(--red); color: #fff; }
+:focus-visible { outline: 3px solid var(--mark); outline-offset: 3px; }
+h1 { font-weight: 850; font-size: clamp(3.6rem, 8.6vw, 8rem); line-height: .9; letter-spacing: -.04em; }
+h2 { font-weight: 800; font-size: clamp(2.1rem, 4.6vw, 3.9rem); line-height: 1.04; letter-spacing: -.03em; text-wrap: balance; }
+h3 { font-weight: 750; font-size: clamp(1.4rem, 2.2vw, 1.9rem); line-height: 1.18; letter-spacing: -.015em; text-wrap: balance; }
+p { text-wrap: pretty; }
+
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: absolute; left: -99rem; z-index: 9; background: var(--red); color: #fff; padding: .8rem 1rem .65rem; }
+.skip:focus { left: 0; color: #fff; }
+
+/* ---------- controls ---------- */
+.btn { display: inline-block; font: 700 1.0625rem/1 Overpass, sans-serif; padding: 1.05rem 1.35rem .9rem; border: 2px solid var(--ink); background: none; color: var(--ink); text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .12s; }
+.btn:hover { background: var(--ink); color: var(--ground); }
+.btn:active { transform: translateY(2px); }
+.btn.main { background: var(--red); border-color: var(--red); color: #fff; }
+.btn.main:hover { background: var(--red-dark); border-color: var(--red-dark); color: #fff; }
+.btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.seg { display: inline-flex; flex-wrap: wrap; justify-self: start; }
+.seg label { position: relative; cursor: pointer; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; margin: 0; cursor: pointer; }
+.seg span { display: flex; align-items: center; gap: .6rem; padding: .68rem .9rem .52rem; border: 2px solid currentColor; margin-right: -2px; font-weight: 650; font-size: 1rem; line-height: 1.1; transition: background-color .15s, color .15s; }
+.seg input:hover + span { background: color-mix(in srgb, currentColor 14%, transparent); }
+.seg input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--mark); outline-offset: 2px; position: relative; z-index: 1; }
+
+/* ---------- navigation ---------- */
+.nav { position: sticky; top: 0; z-index: 5; display: flex; justify-content: space-between; background: var(--bar); color: #fff; --mark: var(--pink); }
+.nav ul { position: relative; display: flex; gap: clamp(1.1rem, 3vw, 2.4rem); padding: 0 1rem 0 var(--pad); overflow-x: auto; scrollbar-width: none; }
+.nav ul::-webkit-scrollbar { display: none; }
+.nav a { display: block; padding: 1.1rem 0 .95rem; text-decoration: none; font-weight: 600; font-size: 1rem; line-height: 1.5; white-space: nowrap; }
+.nav a:focus-visible { outline-offset: -4px; }
+.nav .marker { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--pink); transition: transform .5s var(--out), width .5s var(--out); }
+.toggle { flex: none; display: flex; align-items: center; gap: .55rem; margin-right: calc(var(--pad) - 1rem); padding: 0 1rem; border: 0; background: none; font-weight: 600; font-size: 1rem; line-height: 1; }
+.toggle span { min-width: 3.1ch; text-align: left; transform: translateY(.1em); }
+.toggle svg { transition: transform .5s var(--out); }
+.toggle:hover { color: var(--pink); }
+.toggle:hover svg { transform: rotate(-28deg); }
+.toggle:focus-visible { outline-offset: -4px; }
+
+/* ---------- shared layout ---------- */
+#research, #projects, #background { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
+.open { max-width: 60rem; display: grid; gap: 1.3rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
+.open p { max-width: 60ch; color: var(--soft); }
+
+@media (max-width: 720px) {
+  .nav ul { mask-image: linear-gradient(to right, #000 calc(100% - 2.2rem), transparent); padding-right: 2.2rem; }
+}
+@media (max-width: 560px) {
+  .toggle { padding: 0 1rem; margin: 0; }
+  .toggle span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  .round { display: none; }
+}
+@media print {
+  .nav, .view, .fig, .window, .drawer, .cite, .btns { display: none !important; }
+  .hero, .study, .end { display: block !important; }
+  body { background: #fff; color: #000; }
+}
