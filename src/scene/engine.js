@@ -3,6 +3,7 @@
 import { WORLD, ROAD, riverPoint, makeLand, readable } from './land.js';
 import { makeCloud } from './clouds.js';
 import { FILTERS, shares } from './filters.js';
+import { follow, glide } from './glide.js';
 
 const ease = (t) => 1 - Math.pow(1 - t, 4);
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
@@ -44,7 +45,7 @@ export function createScene({ box, canvas, lens, portrait, onShares }) {
     if (!b.width || !b.height || (b.width === w && b.height === h && r === R)) return;
     w = b.width; h = b.height; R = r;
     D = slow ? 1 : R;
-    zoom = Math.max((w * 1.42) / WORLD.w, (h * 1.13) / WORLD.h);
+    zoom = Math.max((w * 1.6) / WORLD.w, (h * 1.2) / WORLD.h);
     canvas.width = Math.round(w * R); canvas.height = Math.round(h * R);
     land = makeLand(zoom * R);
     land.lens = readable(land.day);
@@ -172,12 +173,14 @@ export function createScene({ box, canvas, lens, portrait, onShares }) {
     wipe = calm ? 1 : Math.min(1, wipe + dt / 0.36);
 
     const p = ease(opened), scroll = clamp(window.scrollY, 0, h), lead = aim && !calm ? [aim[0] / w * 2 - 1, aim[1] / h * 2 - 1] : [0, 0];
-    const follow = calm ? 1 : 1 - Math.exp(-dt * 5);
-    tilt = [tilt[0] + (lead[0] - tilt[0]) * follow, tilt[1] + (lead[1] - tilt[1]) * follow];
+    const lean = calm ? 1 : 1 - Math.exp(-dt * 5);
+    tilt = [tilt[0] + (lead[0] - tilt[0]) * lean, tilt[1] + (lead[1] - tilt[1]) * lean];
 
     const roomX = WORLD.w * zoom - w - 24, roomY = WORLD.h * zoom - h;
     view.x = -12 - roomX * (0.5 - 0.5 * Math.cos((clock * 2 * Math.PI) / 120 + 0.75)) - tilt[0] * 7;
-    view.y = -roomY + 8 - tilt[1] * 5 + (calm ? 0 : Math.min(roomY - 14, scroll * 0.09));
+    // the road stays in sight above the head, however large the screen is
+    const top = Math.min(roomY - 8, 62 * zoom);
+    view.y = -top - tilt[1] * 5 + (calm ? 0 : Math.min(top - 6, scroll * 0.09));
     view.push = 1 + (1 - p) * 0.14;
 
     world(ctx, R, 0, 0, dark, false);
@@ -189,10 +192,9 @@ export function createScene({ box, canvas, lens, portrait, onShares }) {
   }
 
   function magnify(dt, fx, fy, now) {
-    const s = Math.round(Math.min(236, w * 0.46, h * 0.46));
-    const goal = aim || (calm ? [w * 0.64, h * 0.42] : [w * (0.5 + 0.29 * Math.sin(clock * 0.42)), h * (0.46 + 0.25 * Math.sin(clock * 0.63 + 1))]);
-    const k = calm ? 1 : 1 - Math.exp(-dt * 9);
-    at = at ? [at[0] + (goal[0] - at[0]) * k, at[1] + (goal[1] - at[1]) * k] : goal;
+    const s = Math.round(Math.min(180, w * 0.4, h * 0.32));
+    const goal = aim || (calm ? [w * 0.64, h * 0.42] : glide(w, h, clock));
+    at = at && !calm ? follow(at, goal, dt, aim) : goal;
     const x = Math.round(clamp(at[0] - s / 2, 0, w - s) * D) / D, y = Math.round(clamp(at[1] - s / 2, 0, h - s) * D) / D, px = Math.round(s * D);
     if (lens.width !== px) {
       lens.width = lens.height = px;
@@ -260,13 +262,16 @@ export function createScene({ box, canvas, lens, portrait, onShares }) {
     if (calm) draw(performance.now());
     else frame = requestAnimationFrame((t) => { last = t; loop(t); });
     // have the night ready before anybody asks for it
-    (window.requestIdleCallback ?? setTimeout)(() => { if (!gone && land) void land.night; });
+    (window.requestIdleCallback ?? setTimeout)(() => { if (!gone && land) ctx.drawImage(land.night, 0, 0, 1, 1); });
   })();
 
   return {
     set({ mode, night, paused }) {
       if (mode && mode !== want.mode) { from = want.mode; want.mode = mode; wipe = 0; told = 0; }
+      const turned = want.night !== (night ? 1 : 0);
       want.night = night ? 1 : 0; want.paused = paused;
+      // where the browser fades the whole page, the picture changes at once and fades with it
+      if (turned && document.startViewTransition) { dark = want.night; draw(performance.now()); }
       nudge();
     },
     destroy() {
