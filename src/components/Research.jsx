@@ -2,6 +2,7 @@ import { research } from '../data/content.js';
 import AttentionFigure from './AttentionFigure.jsx';
 import FusionFigure from './FusionFigure.jsx';
 import Rich from './Rich.jsx';
+import VoteFigure from './VoteFigure.jsx';
 
 function Study({ data, children }) {
   return (
@@ -25,6 +26,7 @@ export default function Research() {
       </div>
       <Study data={research.fusion}><FusionFigure /></Study>
       <Study data={research.attention}><AttentionFigure /></Study>
+      <Study data={research.voting}><VoteFigure /></Study>
     </section>
   );
 }
