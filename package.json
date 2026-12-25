@@ -1,0 +1,29 @@
+{
+  "name": "massna-ijaz-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Research portfolio of Massna Ijaz, computer vision researcher in remote sensing",
+  "author": "Massna Ijaz",
+  "homepage": "https://github.com/massssssssssna/massna-ijaz-portfolio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/massssssssssna/massna-ijaz-portfolio.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.4.0",
+    "vite": "8.4.6"
+  }
+}
