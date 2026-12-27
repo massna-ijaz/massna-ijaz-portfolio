@@ -69,11 +69,6 @@
 .lists h3 { margin-bottom: .9rem; }
 .lists li { padding: .7rem 0 .5rem; border-top: 1px solid var(--panel-line); line-height: 1.45; }
 
-/* ---------- about ---------- */
-.answers > li { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .5rem clamp(1.5rem, 4vw, 4rem); align-items: baseline; padding: 1.6rem 0 1.4rem; border-top: 1px solid var(--line); }
-.answers > li:first-child { border-top: 2px solid var(--ink); }
-.answers p { max-width: 62ch; overflow-wrap: anywhere; }
-
 /* ---------- contact ---------- */
 .end { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); background: var(--red); color: #fff; --mark: var(--pink); }
 .write { padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 3vw, 3rem) clamp(3rem, 6vw, 5rem) var(--pad); }
@@ -95,7 +90,7 @@
   .paper { padding: 4rem var(--pad) 3rem; }
   .cite { padding: 2.2rem var(--pad) 3rem; }
   .cite pre { min-height: 16rem; }
-  .head, .answers > li { grid-template-columns: 1fr; gap: .5rem; }
+  .head { grid-template-columns: 1fr; gap: .5rem; }
   .acts { display: flex; align-items: center; gap: 1.8rem; margin-top: .4rem; }
   .flow { flex-direction: column; gap: 2.1rem; }
   .flow ul { grid-auto-flow: column; grid-auto-columns: 1fr; gap: .5rem; }

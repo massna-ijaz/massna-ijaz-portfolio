@@ -102,7 +102,7 @@ p { text-wrap: pretty; }
 .toggle:focus-visible { outline-offset: -4px; }
 
 /* ---------- shared layout ---------- */
-#research, #projects, #background, #about { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
+#research, #projects, #background { padding: clamp(4rem, 9vw, 8rem) var(--pad); }
 .open { max-width: 60rem; display: grid; gap: 1.3rem; margin-bottom: clamp(2.5rem, 6vw, 5rem); }
 .open p { max-width: 60ch; color: var(--soft); }
 

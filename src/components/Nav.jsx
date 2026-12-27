@@ -5,7 +5,7 @@ import { Moon, Sun } from './Icons.jsx';
 
 const LINKS = [
   ['top', `${person.first} ${person.last}`], ['research', 'Research'], ['publication', 'Publication'],
-  ['projects', 'Projects'], ['background', 'Background'], ['about', 'About'], ['contact', 'Contact'],
+  ['projects', 'Projects'], ['background', 'Background'], ['contact', 'Contact'],
 ];
 
 export default function Nav({ night, onToggle }) {
