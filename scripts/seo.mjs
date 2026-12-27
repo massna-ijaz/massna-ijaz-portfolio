@@ -1,6 +1,6 @@
 // Gives search engines and link previews what they need, from the same text as the page.
 import { readFileSync } from 'node:fs';
-import { person, projects, publication, seo } from '../src/data/content.js';
+import { hero, person, projects, publication, research, seo } from '../src/data/content.js';
 
 const NAME = `${person.first} ${person.last}`;
 
@@ -41,6 +41,36 @@ function facts(url) {
       ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
     ],
   };
+}
+
+// A plain summary for AI assistants, from the same text as the page.
+function summary(url) {
+  const plain = (text) => text.replaceAll('**', '');
+  const studies = Object.values(research).filter((r) => r.status);
+  return `# ${NAME}
+
+> ${seo.description}
+
+${plain(hero.lead)} ${plain(hero.now)}
+
+## Research
+
+${studies.map((r) => `- ${r.title} ${plain(r.text.join(' '))} ${r.status}`).join('\n')}
+
+## Publication
+
+- [${publication.title}](${publication.url}): ${plain(publication.authors)} ${plain(publication.about)}
+
+## Projects
+
+${projects.list.map((p) => `- [${p.name}](${p.url}): ${p.text} Built with ${p.tools}.`).join('\n')}
+
+## Links
+
+- [Website](${url})
+${person.links.map((l) => `- [${l.name}](${l.url})`).join('\n')}
+- Email: ${person.email}
+`;
 }
 
 const meta = (name, content) => ({ tag: 'meta', attrs: { [name.includes(':') && !name.startsWith('twitter') ? 'property' : 'name']: name, content } });
@@ -90,6 +120,7 @@ export default function seoPlugin({ single = false } = {}) {
       if (single) return;
       const file = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
       file('robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`);
+      if (url) file('llms.txt', summary(url));
       if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
     },
   };
