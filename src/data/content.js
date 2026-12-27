@@ -140,10 +140,10 @@ export const projects = {
   list: [
     {
       name: 'Hybrid RAG research assistant',
-      text: 'Answers questions from your own PDFs and CSV files and shows the source of each answer. It searches by meaning and by exact words.',
+      text: 'Answers questions about research papers and shows the passages behind each answer. It can search by meaning, by exact words or both.',
       tools: 'LangChain, Qdrant, BM25, Voyage AI, FastAPI, Next.js',
       url: 'https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine',
-      flow: [['Your question'], ['Search by meaning', 'Search by words'], ['Merge, drop repeats'], ['Llama 3 writes'], ['Answer with file and page']],
+      flow: [['Your question'], ['Search by meaning', 'Search by words'], ['Merge, drop repeats'], ['Language model writes'], ['Answer with passages']],
     },
     {
       name: 'Graph RAG explorer',
@@ -176,7 +176,7 @@ export const projects = {
     {
       name: 'SmartDine AI',
       text: 'My internship project: restaurant orders, stock, financial reports and demand forecasts, with an assistant that points to its evidence.',
-      tools: 'FastAPI, Next.js, Supabase, Groq',
+      tools: 'FastAPI, Next.js, PostgreSQL, Groq',
       url: 'https://github.com/massna-ijaz/Smart-Dine',
       flow: [['Orders'], ['Kitchen', 'Stock'], ['Financial reports', 'Demand forecast'], ['Assistant with evidence']],
     },
