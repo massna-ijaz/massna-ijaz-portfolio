@@ -6,4 +6,5 @@ export const Sun = () => <Icon><circle cx="12" cy="12" r="4.2" /><path d="M12 2.
 export const Pause = () => <Icon><path d="M8.500 5v14M15.500 5v14" /></Icon>;
 export const Play = () => <Icon><path d="M7.500 5l11 7-11 7Z" /></Icon>;
 export const Cross = () => <Icon><path d="M6 6l12 12M18 6L6 18" /></Icon>;
+export const Search = () => <Icon><circle cx="10.5" cy="10.5" r="6.2" /><path d="M15.2 15.2L20.500 20.500" /></Icon>;
 export const Chevron = () => <Icon><path d="M5.500 9l6.500 6.500L18.500 9" /></Icon>;

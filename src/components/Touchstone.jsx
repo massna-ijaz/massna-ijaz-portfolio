@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { kasauti } from '../data/content.js';
+import { libraries } from '../data/content.js';
 import Segmented from './Segmented.jsx';
 
 const bare = (word) => word.toLowerCase().replace(/^\W+|\W+$/g, '');
@@ -7,7 +7,7 @@ const root = (word) => bare(word).replace(/s$/, '');
 
 // Rubs an answer on the stone: words with a source leave gold, words without one leave none.
 export default function Touchstone() {
-  const { answers, grammar, passages } = kasauti, [id, setId] = useState(answers[0].id), { answer, missing, score, text } = answers.find((a) => a.id === id);
+  const { answers, grammar, passages } = libraries.kasauti, [id, setId] = useState(answers[0].id), { answer, missing, score, text } = answers.find((a) => a.id === id);
   const lost = missing.map(bare), words = answer.split(' ').map((word) => [word, lost.includes(bare(word)) ? 'miss' : grammar.includes(bare(word)) ? undefined : 'hit']);
   const found = new Set(words.filter(([, kind]) => kind === 'hit').map(([word]) => root(word)));
 

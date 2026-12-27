@@ -1,9 +1,14 @@
 // Gives search engines and link previews what they need, from the same text as the page.
 import { readFileSync } from 'node:fs';
-import { hero, kasauti, person, projects, publication, questions, research, seo } from '../src/data/content.js';
+import { hero, libraries, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
 const NAME = `${person.first} ${person.last}`;
-const library = projects.list.find((p) => p.page);
+
+// The page of a library, and the id that ties what this page and the home page say about it together.
+const inside = (address, url) => {
+  const page = new URL(address, url).href;
+  return { page, id: { '@id': `${page}#library`, url: page } };
+};
 
 // Vercel tells every build which domain the site lives on. A new domain can take hours before it
 // opens, and until then search engines keep getting the first address. On another host, set SITE_URL.
@@ -46,31 +51,24 @@ function facts(url) {
         identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: publication.doi },
         isPartOf: { '@type': 'PublicationIssue', issueNumber: publication.issue, isPartOf: { '@type': 'PublicationVolume', volumeNumber: publication.volume, isPartOf: journal } },
       },
-      ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', ...(p === library && url && inside(url).library), name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
+      ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', ...(p.page && url && inside(p.page, url).id), name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
     ],
   };
 }
 
-// The page about the library, and the id that ties what both pages say about it together.
-const inside = (url) => {
-  const page = new URL(library.page, url).href;
-  return { page, library: { '@id': `${page}#library`, url: page } };
-};
-
-// schema.org data for that page.
-function libraryFacts(url) {
-  if (!url) return null;
-  const { page, library: id } = inside(url), site = { '@id': `${url}#site` };
+// schema.org data for the page of a library.
+function libraryFacts(library, about, url) {
+  const { page, id } = inside(library.page, url), site = { '@id': `${url}#site` };
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: ['massnaijaz-kasauti', 'کسوٹی'], description: kasauti.description,
-        codeRepository: library.url, sameAs: kasauti.pypi, programmingLanguage: 'Python', runtimePlatform: 'Python 3.10 or newer', license: 'https://opensource.org/license/mit',
-        keywords: 'RAG, hallucination detection, grounding, faithfulness, retrieval metrics',
+        '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: about.aka, description: about.description,
+        codeRepository: library.url, sameAs: about.pypi, programmingLanguage: 'Python', runtimePlatform: `Python ${about.python} or newer`, license: 'https://opensource.org/license/mit',
+        keywords: about.keywords,
         author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
       },
-      { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: kasauti.title, description: kasauti.description, inLanguage: 'en', isPartOf: site, mainEntity: { '@id': id['@id'] }, breadcrumb: { '@id': `${page}#path` } },
+      { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: about.title, description: about.description, inLanguage: 'en', isPartOf: site, mainEntity: { '@id': id['@id'] }, breadcrumb: { '@id': `${page}#path` } },
       { '@type': 'WebSite', ...site, name: NAME, url },
       { '@type': 'BreadcrumbList', '@id': `${page}#path`, itemListElement: [{ '@type': 'ListItem', position: 1, name: NAME, item: url }, { '@type': 'ListItem', position: 2, name: library.name, item: page }] },
     ],
@@ -120,8 +118,9 @@ export default async function seoPlugin({ single = false } = {}) {
     transformIndexHtml: {
       order: 'post',
       handler(html, { bundle, path }) {
-        const page = path.startsWith(library.page)
-          ? { ...kasauti, type: 'website', url: url && inside(url).page, image: 'kasauti.jpg', facts: libraryFacts(url) }
+        const library = projects.list.find((p) => p.page && path.startsWith(p.page)), about = library && libraries[library.page.replaceAll('/', '')];
+        const page = library
+          ? { ...about, type: 'website', url: url && inside(library.page, url).page, facts: url && libraryFacts(library, about, url) }
           : { ...seo, type: 'profile', url, image: 'massna-ijaz.jpg', facts: facts(url) };
         const font = !single && Object.keys(bundle ?? {}).find((f) => f.endsWith('.woff2'));
         return [
@@ -161,7 +160,7 @@ export default async function seoPlugin({ single = false } = {}) {
       file('robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`);
       if (url) file('llms.txt', summary(url));
       const today = new Date().toISOString().slice(0, 10), entry = (page) => `  <url><loc>${page}</loc><lastmod>${today}</lastmod></url>\n`;
-      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry(url)}${entry(inside(url).page)}</urlset>\n`);
+      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url, ...projects.list.filter((p) => p.page).map((p) => inside(p.page, url).page)].map(entry).join('')}</urlset>\n`);
     },
   };
 }

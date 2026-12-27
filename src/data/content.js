@@ -156,6 +156,14 @@ export const projects = {
       flow: [['Answer', 'Passages'], ['Split into sentences'], ['Drop grammar words'], ['Look up every word'], ['Backed', 'Flagged']],
     },
     {
+      name: 'Fehrist',
+      text: 'My Python library that searches the text inside Notion pages. It works offline and has an MCP server, so that Claude and Cursor can search your notes too.',
+      tools: 'Python, SQLite, MCP, PyPI',
+      url: 'https://github.com/massna-ijaz/fehrist',
+      page: '/fehrist/',
+      flow: [['Export zip', 'Notion API'], ['Cut at headings'], ['One SQLite file'], ['Best part of a page'], ['Claude, Cursor', 'Terminal', 'Python']],
+    },
+    {
       name: 'Hybrid RAG research assistant',
       text: 'Answers questions about research papers and shows the passages behind each answer. It can search by meaning, by exact words or both.',
       tools: 'LangChain, Qdrant, BM25, Voyage AI, FastAPI, Next.js',
@@ -200,79 +208,169 @@ export const projects = {
   ],
 };
 
-// The page about my Python library, at /kasauti/.
-export const kasauti = {
-  title: 'Kasauti: RAG hallucination detection in Python | Massna Ijaz',
-  description: 'Kasauti is a Python library by Massna Ijaz that marks the sentences in a RAG answer your passages do not back. No LLM, no API key, about 1 ms per answer.',
-  picture: 'The word Kasauti in Urdu, written in gold on a black touchstone, with the command pip install massnaijaz-kasauti',
-  command: 'pip install massnaijaz-kasauti',
-  pypi: 'https://pypi.org/project/massnaijaz-kasauti/',
-  sections: [['/', 'Massna Ijaz'], ['top', 'Kasauti'], ['how', 'How it decides'], ['code', 'In your code'], ['accuracy', 'Accuracy'], ['limits', 'Limits']],
-  lead: 'A Python library that finds hallucinations in RAG answers. It checks every sentence against the retrieved passages and calls no language model.',
-  now: 'The name is Urdu for touchstone, the dark stone on which gold is rubbed to see how pure it is. The library is free under the MIT license and needs Python 3.10 or newer.',
-  // What the library really says about each answer. Run check(answer, passages) again after you change one.
-  passages: ['The UC Merced Land Use dataset holds 2,100 aerial images. It has 21 classes with 100 images each.', 'Every image is 256 by 256 pixels.'],
-  grammar: ['has', 'in', 'with', 'each', 'they', 'were', 'by', 'the'],
-  answers: [
-    { id: 'number', name: 'Wrong number', answer: 'UC Merced has 2,100 aerial images in 45 classes.', missing: ['45'], score: 0.375, text: '45 is in no passage. A missing number or name counts as ten words, so the score drops to 0.38 and the sentence is flagged.' },
-    { id: 'invented', name: 'Made up', answer: 'They were taken by the Landsat 8 satellite in 2013.', missing: ['taken', 'Landsat', '8', 'satellite', '2013'], score: 0, text: 'None of these words has a source, so the score is 0 and the sentence is flagged.' },
-    { id: 'correct', name: 'Correct', answer: 'UC Merced has 2,100 aerial images in 21 classes.', missing: [], score: 1, text: 'Every word has a source, so the score is 1 and the sentence is backed.' },
-    { id: 'swapped', name: 'Slips through', answer: 'UC Merced has 100 classes with 21 images each.', missing: [], score: 1, text: 'The two numbers are swapped. Both are in the passage, so Kasauti backs this wrong sentence.' },
-  ],
-  how: {
-    title: 'How it finds hallucinations',
-    text: [
-      'Kasauti splits the answer into sentences. It drops grammar words such as “the” and “with”, and cuts word endings so that “images” matches “image”. Every word that is left is looked up in the passages. The score of a sentence is the share of words that were found, and a sentence under **0.5** is flagged.',
-      'A missing name or number counts as **ten words**. On the 5,034 training answers to questions in the RAGTruth benchmark, that weight raised the F1 score from 60.6 to 64.1.',
+// The pages about my Python libraries. The name of each one is its address: /kasauti/ and /fehrist/.
+export const libraries = {
+  kasauti: {
+    title: 'Kasauti: RAG hallucination detection in Python | Massna Ijaz',
+    description: 'Kasauti is a Python library by Massna Ijaz that marks the sentences in a RAG answer your passages do not back. No LLM, no API key, about 1 ms per answer.',
+    image: 'kasauti.jpg',
+    picture: 'The word Kasauti in Urdu, written in gold on a black touchstone, with the command pip install massnaijaz-kasauti',
+    aka: ['massnaijaz-kasauti', 'کسوٹی'],
+    keywords: 'RAG, hallucination detection, grounding, faithfulness, retrieval metrics',
+    python: '3.10',
+    command: 'pip install massnaijaz-kasauti',
+    pypi: 'https://pypi.org/project/massnaijaz-kasauti/',
+    sections: [['/', 'Massna Ijaz'], ['top', 'Kasauti'], ['how', 'How it decides'], ['code', 'In your code'], ['accuracy', 'Accuracy'], ['limits', 'Limits']],
+    lead: 'A Python library that finds hallucinations in RAG answers. It checks every sentence against the retrieved passages and calls no language model.',
+    now: 'The name is Urdu for touchstone, the dark stone on which gold is rubbed to see how pure it is. The library is free under the MIT license and needs Python 3.10 or newer.',
+    // What the library really says about each answer. Run check(answer, passages) again after you change one.
+    passages: ['The UC Merced Land Use dataset holds 2,100 aerial images. It has 21 classes with 100 images each.', 'Every image is 256 by 256 pixels.'],
+    grammar: ['has', 'in', 'with', 'each', 'they', 'were', 'by', 'the'],
+    answers: [
+      { id: 'number', name: 'Wrong number', answer: 'UC Merced has 2,100 aerial images in 45 classes.', missing: ['45'], score: 0.375, text: '45 is in no passage. A missing number or name counts as ten words, so the score drops to 0.38 and the sentence is flagged.' },
+      { id: 'invented', name: 'Made up', answer: 'They were taken by the Landsat 8 satellite in 2013.', missing: ['taken', 'Landsat', '8', 'satellite', '2013'], score: 0, text: 'None of these words has a source, so the score is 0 and the sentence is flagged.' },
+      { id: 'correct', name: 'Correct', answer: 'UC Merced has 2,100 aerial images in 21 classes.', missing: [], score: 1, text: 'Every word has a source, so the score is 1 and the sentence is backed.' },
+      { id: 'swapped', name: 'Slips through', answer: 'UC Merced has 100 classes with 21 images each.', missing: [], score: 1, text: 'The two numbers are swapped. Both are in the passage, so Kasauti backs this wrong sentence.' },
     ],
-  },
-  code: {
-    title: 'Use it in Python',
-    text: [
-      'The package is called `massnaijaz-kasauti` on PyPI and `kasauti` in your code. It uses only the standard library of Python, so nothing else is installed with it.',
-      '`check` takes plain strings, so you can run it after LangChain, LlamaIndex or your own pipeline. `score_retrieval` measures the search step with precision, recall, MRR, nDCG and hit rate.',
-    ],
-    more: 'Read the documentation',
-    example: `from kasauti import check
+    how: {
+      title: 'How it finds hallucinations',
+      text: [
+        'Kasauti splits the answer into sentences. It drops grammar words such as “the” and “with”, and cuts word endings so that “images” matches “image”. Every word that is left is looked up in the passages. The score of a sentence is the share of words that were found, and a sentence under **0.5** is flagged.',
+        'A missing name or number counts as **ten words**. On the 5,034 training answers to questions in the RAGTruth benchmark, that weight raised the F1 score from 60.6 to 64.1.',
+      ],
+    },
+    code: {
+      title: 'Use it in Python',
+      text: [
+        'The package is called `massnaijaz-kasauti` on PyPI and `kasauti` in your code. It uses only the standard library of Python, so nothing else is installed with it.',
+        '`check` takes plain strings, so you can run it after LangChain, LlamaIndex or your own pipeline. `score_retrieval` measures the search step with precision, recall, MRR, nDCG and hit rate.',
+      ],
+      more: 'Read the documentation',
+      blocks: [
+        { code: `from kasauti import check
 
 passages = ["UC Merced has 21 image classes."]
 answer = "It has 21 classes. It is from 2013."
 
-print(check(answer, passages))`,
-    output: `1 of 2 sentences backed (50%)
+print(check(answer, passages))` },
+        { output: `1 of 2 sentences backed (50%)
 [ok] It has 21 classes.
      passage 1: "UC Merced has 21 image classes."
 [??] It is from 2013.
-     not in any passage: 2013`,
+     not in any passage: 2013` },
+      ],
+    },
+    accuracy: {
+      title: 'How accurate is it?',
+      text: [
+        '[RAGTruth](https://github.com/ParticleMedia/RAGTruth) is a public benchmark: people marked every unsupported part of the answers that six language models wrote. I ran Kasauti on its test set, with 900 answers to questions and 900 news summaries.',
+        'On questions it catches **74.4%** of the bad answers (recall), and **39.9%** of the answers it flags are really bad (precision). Together that is an F1 score of **52.0**. On summaries the GPT-4-turbo prompt from the RAGTruth paper does better, with 47.6 against 42.9.',
+        'Kasauti flags 33% of the answers to questions. Use it as a first filter: a person or a stronger model then reads only those.',
+      ],
+      head: ['Method', 'Questions', 'Summaries'],
+      rows: [
+        { name: 'Llama-2-13B, trained', scores: [68.2, 59.1] },
+        { name: 'Kasauti', scores: [52.0, 42.9], own: true },
+        { name: 'GPT-4-turbo', scores: [45.6, 47.6] },
+        { name: 'GPT-3.5-turbo', scores: [30.8, 37.1] },
+        { name: 'Flag every answer', scores: [30.2, 37.0] },
+      ],
+      caption: 'F1 score in percent, higher is better. The Llama and GPT rows are from the [RAGTruth paper](https://arxiv.org/pdf/2401.00396): Llama-2-13B was trained on RAGTruth, and the GPT models were given a prompt. The paper does not say which release of the labels it used. For GPT-4-turbo on questions it prints 45.6, but its own precision and recall give 48.6.',
+    },
+    limits: {
+      title: 'Where it fails',
+      text: [
+        'Kasauti compares words and does not know what they mean. A wrong sentence made of words from the passages gets through, like “Slips through” in the figure above. The reverse happens too: when the passage says “Mangla Dam was completed in 1967”, the right answer “The dam was finished in the sixties” is flagged.',
+        'On news summaries it misses half of the bad ones, and I have measured it on English text only. Where a missed error is expensive, let a person or a language model read the answers as well.',
+      ],
+    },
+    author: {
+      title: 'Built by Massna Ijaz',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other library is [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      more: 'See my research and projects',
+    },
   },
-  accuracy: {
-    title: 'How accurate is it?',
-    text: [
-      '[RAGTruth](https://github.com/ParticleMedia/RAGTruth) is a public benchmark: people marked every unsupported part of the answers that six language models wrote. I ran Kasauti on its test set, with 900 answers to questions and 900 news summaries.',
-      'On questions it catches **74.4%** of the bad answers (recall), and **39.9%** of the answers it flags are really bad (precision). Together that is an F1 score of **52.0**. On summaries the GPT-4-turbo prompt from the RAGTruth paper does better, with 47.6 against 42.9.',
-      'Kasauti flags 33% of the answers to questions. Use it as a first filter: a person or a stronger model then reads only those.',
+  fehrist: {
+    title: 'Fehrist: full-text search for Notion in Python | Massna Ijaz',
+    description: 'Fehrist is a Python library by Massna Ijaz that searches the text inside Notion pages, from an export zip or the API. With an MCP server for Claude.',
+    image: 'fehrist.jpg',
+    picture: 'The word Fehrist in Urdu above a drawer of index cards, with the command pip install massnaijaz-fehrist',
+    aka: ['massnaijaz-fehrist', 'فہرست'],
+    keywords: 'Notion, full-text search, Notion export, MCP server, SQLite, BM25',
+    python: '3.11',
+    command: 'pip install massnaijaz-fehrist',
+    pypi: 'https://pypi.org/project/massnaijaz-fehrist/',
+    sections: [['/', 'Massna Ijaz'], ['top', 'Fehrist'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Accuracy'], ['limits', 'Limits']],
+    lead: 'A Python library that searches the text inside your Notion pages. You can use it offline, and it has an MCP server for Claude and Cursor.',
+    now: 'The name is Urdu for an index or a list of contents. The library is free under the MIT license and needs Python 3.11 or newer.',
+    // Three made-up pages, and what the library really finds in them. Search again after you change one.
+    cards: [
+      { title: 'Refund policy', heading: 'Deadlines', body: 'A customer can ask for the **money back** within 30 days.' },
+      { title: 'Hiring', heading: 'First **interview**', body: 'It takes 45 minutes. Please bring a **laptop**.' },
+      { title: 'Time off', heading: 'Winter break', body: 'The **office** is closed from 24 **December** to 2 January. These days do not count as holidays.' },
     ],
-    columns: ['Questions', 'Summaries'],
-    rows: [
-      ['Llama-2-13B, trained', 68.2, 59.1],
-      ['Kasauti', 52.0, 42.9],
-      ['GPT-4-turbo', 45.6, 47.6],
-      ['GPT-3.5-turbo', 30.8, 37.1],
-      ['Flag every answer', 30.2, 37.0],
+    searches: [
+      { id: 'money', name: 'money back', query: 'money back', finds: 'Refund policy', text: 'No title says “money back”, so the search of the Notion API finds nothing. Fehrist reads the text and shows the section.' },
+      { id: 'laptop', name: 'laptop', query: 'laptop for the interview', finds: 'Hiring', text: '“Interview” is in the heading and “laptop” is in the text below it. Fehrist searches both.' },
+      { id: 'december', name: 'December', query: 'is the office open in December', finds: 'Time off', text: 'You can type a whole question. Any of its words may match, and rare words count more.' },
+      { id: 'vacation', name: 'vacation', query: 'vacation', finds: null, text: 'The page says “holidays”. Fehrist looks for words and does not search by meaning, so it finds nothing here.' },
     ],
-    caption: 'F1 score in percent, higher is better. The Llama and GPT rows are from the [RAGTruth paper](https://arxiv.org/pdf/2401.00396): Llama-2-13B was trained on RAGTruth, and the GPT models were given a prompt. The paper does not say which release of the labels it used. For GPT-4-turbo on questions it prints 45.6, but its own precision and recall give 48.6.',
-  },
-  limits: {
-    title: 'Where it fails',
-    text: [
-      'Kasauti compares words and does not know what they mean. A wrong sentence made of words from the passages gets through, like “Slips through” in the figure above. The reverse happens too: when the passage says “Mangla Dam was completed in 1967”, the right answer “The dam was finished in the sixties” is flagged.',
-      'On news summaries it misses half of the bad ones, and I have measured it on English text only. Where a missed error is expensive, let a person or a language model read the answers as well.',
-    ],
-  },
-  author: {
-    title: 'Built by Massna Ijaz',
-    text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine).',
-    more: 'See my research and projects',
+    how: {
+      title: 'How it searches Notion',
+      text: [
+        'The pages come from a Notion export, which needs no API key, or from the Notion API. Fehrist cuts each page at its headings and keeps the parts in **one SQLite file** on your computer. A search ranks the parts with BM25 and shows the best one of each page.',
+        'Word endings are cut, so that “refunds” matches “refund”, and a word in the title counts twice. A sync with the API fetches only the pages that were edited since the last one.',
+      ],
+    },
+    code: {
+      title: 'Use it with Claude, in the terminal or in Python',
+      text: [
+        'In Notion, choose Export and the format Markdown & CSV. `fehrist add` reads the zip file as it is, and you can add a newer export at any time.',
+        'For Claude Code, install `massnaijaz-fehrist[mcp]` and run `claude mcp add fehrist -- fehrist mcp`. Cursor and other MCP clients start the same command, `fehrist mcp`. The server can only read.',
+      ],
+      more: 'Read the documentation',
+      blocks: [
+        { code: `fehrist add Export.zip
+fehrist search "money back"` },
+        { output: `3 pages added or changed, 0 unchanged. The index has 3.
+Refund policy > Deadlines
+  A customer can ask for the money back within 30 days.
+  https://www.notion.so/1f3a2b4c5d6e7f8091a2b3c4d5e6f708` },
+        { code: `from fehrist import Fehrist
+
+with Fehrist("notes.db") as index:
+    index.add_export("Export.zip")
+    for hit in index.search("money back"):
+        print(hit.title, hit.snippet, hit.url)` },
+      ],
+    },
+    accuracy: {
+      title: 'How good is the search?',
+      text: [
+        'I measured it on [SQuAD 1.1](https://github.com/rajpurkar/SQuAD-explorer), where people wrote 10,570 questions about 2,067 paragraphs from Wikipedia. Each paragraph was one page in the index.',
+        'The right page was the first result for **77.4%** of the questions and one of the first five for **92.8%**. A search took 4 milliseconds.',
+        'These people saw the paragraph while they wrote, so their questions share more words with it than yours may.',
+      ],
+      head: ['The right page is', 'Share of questions'],
+      rows: [
+        { name: 'the first result', scores: [77.4], own: true },
+        { name: 'in the first five', scores: [92.8], own: true },
+        { name: 'in the first ten', scores: [95.4], own: true },
+      ],
+      caption: 'In percent, on the development set of SQuAD 1.1. I chose the weight of the title on the training set. The [script](https://github.com/massna-ijaz/fehrist/blob/main/benchmarks/squad.py) is in the repository.',
+    },
+    limits: {
+      title: 'Where it fails',
+      text: [
+        'Fehrist looks for words and does not search by meaning, so “vacation” does not find the page about holidays in the figure above. Word endings are cut for English only. Urdu and Hindi work when a word is written the same way, but Chinese, Japanese and Thai do not work well.',
+        'It does not read images, files or comments. I tested the import with real exports of up to 278 pages. The sync with the Notion API I could so far test only against a stand-in, so please [open an issue](https://github.com/massna-ijaz/fehrist/issues) if something looks wrong.',
+      ],
+    },
+    author: {
+      title: 'Built by Massna Ijaz',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other library is [Kasauti](/kasauti/), which finds hallucinations in RAG answers.',
+      more: 'See my research and projects',
+    },
   },
 };
 
@@ -330,6 +428,10 @@ export const questions = [
   {
     question: 'What is Kasauti?',
     answer: 'Kasauti is a free Python library by Massna Ijaz that finds hallucinations in RAG answers without calling a language model. It checks every sentence of an answer against the retrieved passages and lists the words that have no source. It installs with "pip install massnaijaz-kasauti". On 900 answers to questions from the RAGTruth benchmark it caught 74.4% of the bad answers with a precision of 39.9%.',
+  },
+  {
+    question: 'What is Fehrist?',
+    answer: 'Fehrist is a free Python library by Massna Ijaz that searches the text inside Notion pages. The search of the Notion API looks only at titles, so Fehrist keeps the full text in one SQLite file on your computer. It reads a Notion export without an API key or syncs with the API, and its MCP server lets Claude and Cursor search the notes. It installs with "pip install massnaijaz-fehrist".',
   },
   {
     question: 'What has he done as a deep learning engineer?',

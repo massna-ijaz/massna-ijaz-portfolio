@@ -5,7 +5,7 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 /* ---------- the name, the command and the stone ---------- */
 .library .intro { min-width: 0; }
 .library h1 { display: flex; align-items: center; gap: .16em; }
-.urdu { width: auto; height: .84em; fill: var(--red); }
+.urdu { flex: none; width: auto; height: .84em; max-width: 1.15em; fill: var(--red); }
 .install { display: flex; flex-wrap: wrap; max-width: 100%; border: 2px solid var(--ink); }
 .install code { flex: 1 1 auto; min-width: 0; padding: 1rem 1.1rem .9rem; overflow-x: auto; white-space: nowrap; font-size: clamp(.8rem, 4vw, 1.04rem); }
 .install .btn { flex: 1 0 auto; min-width: 7.4rem; border-width: 0; }
@@ -28,13 +28,32 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 .scale span { position: absolute; left: 50%; top: -.35rem; height: 1.85rem; border-left: 2px solid #fff; }
 .scale span::after { content: '0.5 needed'; position: absolute; top: 2.15rem; translate: -50% 0; font-size: 1rem; line-height: 1; white-space: nowrap; }
 
+/* ---------- the index cards of Fehrist ---------- */
+.index { display: grid; grid-template-rows: auto auto minmax(0, 1fr); align-content: start; min-height: 27rem; padding: clamp(1.6rem, 3.5vw, 3.2rem) clamp(1.2rem, 3.5vw, 3.2rem) 0; overflow: hidden; color: #fff; background: #0f4a43; }
+.query { display: flex; align-items: center; gap: .8rem; padding: 1.05rem 1.1rem .85rem; border: 2px solid #fff; font-weight: 650; font-size: clamp(1.15rem, 1.8vw, 1.5rem); line-height: 1.2; }
+.query svg { flex: none; margin-top: -.2em; }
+.none { margin-top: 1.6rem; font-weight: 750; font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.2; }
+.cards { --line-gap: clamp(2.3rem, 3.6vw, 3.1rem); --rule: clamp(4rem, 5.4vw, 4.8rem); grid-row: 3; display: grid; margin-top: 4.6rem; transition: translate .7s var(--out); }
+[data-found='false'] .cards { translate: 0 22%; }
+.cards li { --card: color-mix(in oklab, #86b1a7, #eff5f3 calc(var(--at) * 50%)); grid-area: 1 / 1; position: relative; z-index: var(--at); min-height: 17rem; padding: 1.4rem clamp(1.1rem, 2.4vw, 2rem); translate: 0 calc(var(--at) * 3.1rem); color: #11312d; background: linear-gradient(#c2154a, #c2154a) no-repeat 0 var(--rule) / 100% 2px, repeating-linear-gradient(transparent 0 calc(var(--line-gap) - 1px), rgba(17, 49, 45, .16) 0 var(--line-gap)) no-repeat 0 var(--rule), var(--card); box-shadow: 0 -.35rem 1.1rem rgba(0, 0, 0, .24); transition: translate .7s var(--out), background-color .5s; }
+.cards li[aria-hidden='false'] { animation: pull .7s var(--out); }
+@keyframes pull { from { translate: 0 100%; } }
+.tab { position: absolute; left: calc(var(--tab) * 33.4%); bottom: 100%; padding: .62rem clamp(.7rem, 1.6vw, 1.3rem) .3rem; background: var(--card); font-weight: 700; font-size: clamp(.92rem, 1.4vw, 1.1rem); line-height: 1.5; white-space: nowrap; }
+.cards .heading { height: calc(var(--rule) - 1.4rem); font-weight: 750; font-size: clamp(1.4rem, 2.5vw, 2rem); line-height: 1.35; }
+.cards .heading ~ p { padding-top: .22em; font-size: clamp(1.2rem, 2.2vw, 1.8rem); line-height: var(--line-gap); text-wrap: wrap; }
+.cards li:not([data-front='true']) > :not(.tab) { opacity: 0; }
+.cards b { font-weight: inherit; white-space: nowrap; }
+.cards [aria-hidden='false'] b { padding: .16em .2em 0; margin-inline: -.1em; background: linear-gradient(var(--wheat), var(--wheat)) no-repeat 0 / 100% 100%; animation: mark .5s .5s backwards var(--out); }
+@keyframes mark { from { background-size: 0 100%; } }
+
 /* ---------- the code ---------- */
 .usage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 .usage .btn { border-color: #fff; color: #fff; }
 .usage .btn:hover { background: #fff; color: var(--band); }
 .usage .cite { align-content: center; padding-block: clamp(3rem, 6vw, 5rem); }
 .usage .cite pre { min-height: 0; animation: none; white-space: pre; overflow-x: auto; font-size: clamp(.72rem, 3.15vw, .95rem); }
-.output { padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .25); color: var(--on-dark) !important; }
+.usage pre + pre { padding-top: 1.4rem; border-top: 1px solid rgba(255, 255, 255, .25); }
+.usage .cite .output { color: var(--on-dark); }
 
 /* ---------- the measurements ---------- */
 .bars { width: 100%; table-layout: fixed; border-collapse: collapse; line-height: 1.25; }
@@ -42,7 +61,7 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 .bars thead th { padding-bottom: .7rem; font-weight: 400; font-size: 1rem; color: var(--soft); }
 .bars tbody th { width: 34%; padding: .75rem 1.2rem .55rem 0; }
 .bars td { padding: .75rem 1.4rem .55rem 0; font-variant-numeric: tabular-nums; }
-.bars td::before { content: ''; display: block; height: .9rem; margin-bottom: .35rem; background: linear-gradient(var(--tone), var(--tone)) no-repeat 0 / calc(var(--f1) * 1%) 100% var(--ground); }
+.bars td::before { content: ''; display: block; height: .9rem; margin-bottom: .35rem; background: linear-gradient(var(--tone), var(--tone)) no-repeat 0 / calc(var(--score) * 1%) 100% var(--ground); }
 .bars tr { --tone: var(--panel-line); border-top: 1px solid var(--panel-line); }
 .bars thead tr { border-top: 0; }
 .bars [data-own='true'] { --tone: var(--red); }
@@ -53,7 +72,7 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 
 /* ---------- the author ---------- */
 .end.alone { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); overflow: hidden; }
-.end .urdu { align-self: center; justify-self: end; width: min(100%, 36rem); height: auto; padding-right: var(--pad); fill: var(--red-dark); }
+.end .urdu { align-self: center; justify-self: end; width: min(100%, 36rem); height: auto; max-width: none; padding-right: var(--pad); fill: var(--red-dark); }
 .end .btn { margin: 2rem 0 2.2rem; border-color: #fff; color: #fff; }
 .end .btn:hover { background: #fff; color: var(--red); }
 
