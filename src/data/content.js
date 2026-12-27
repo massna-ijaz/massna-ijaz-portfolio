@@ -28,7 +28,7 @@ export const seo = {
   town: 'Phalia',
   region: 'Punjab',
   country: 'PK',
-  topics: ['Machine learning', 'Deep learning', 'Computer vision', 'Remote sensing', 'Image classification', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation', 'AI agents'],
+  topics: ['Machine learning', 'Deep learning', 'Computer vision', 'Remote sensing', 'Image classification', 'Multimodal learning', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation', 'AI agents'],
   // Pages about me on other sites that the page itself does not link to.
   profiles: ['https://www.semanticscholar.org/author/Massna-Ijaz/2589316323'],
   created: '2026-12-25T23:42:53+05:00',
@@ -222,7 +222,7 @@ export const background = {
   ],
   lists: [
     { name: 'Recognition', items: ['Winner, top 80 ideas, 80 Ideas for Europe', 'International delegate, Youth Leadership Sydney 2025', 'Delegate, Creative Leadership Conference 2025'] },
-    { name: 'Methods and tools', items: ['Convolutional networks, transfer learning, feature fusion, attention, ensembles, test-time augmentation', 'TensorFlow, Keras, PyTorch, scikit-learn', 'Python, R, C++, JavaScript', 'LangChain, LangGraph, vector search, FastAPI, Django, PostgreSQL'] },
+    { name: 'Methods and tools', items: ['Convolutional networks, transfer learning, multimodal learning, feature fusion, attention, ensembles, test-time augmentation', 'TensorFlow, Keras, PyTorch, scikit-learn', 'Python, R, C++, JavaScript', 'LangChain, LangGraph, vector search, FastAPI, Django, PostgreSQL'] },
   ],
 };
 
