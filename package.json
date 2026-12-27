@@ -4,7 +4,7 @@
   "private": true,
   "description": "Research portfolio of Massna Ijaz, computer vision researcher in remote sensing",
   "author": "Massna Ijaz",
-  "homepage": "https://github.com/massna-ijaz/massna-ijaz-portfolio#readme",
+  "homepage": "https://massna-ijaz-portfolio.vercel.app",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/massna-ijaz/massna-ijaz-portfolio.git"
