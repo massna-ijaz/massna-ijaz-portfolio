@@ -2,7 +2,7 @@
 
 This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is a single page built with **React 19** and **Vite**, without a UI library.
 
-**Live site:** https://massna-ijaz-portfolio.vercel.app
+**Live site:** https://www.massnaijaz.xyz
 
 ![The top of the page: clouds open over an aerial landscape with a portrait, a square lens changes from infrared to edges, max pooling and land cover, and day turns into night](docs/preview.webp)
 
