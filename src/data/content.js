@@ -39,7 +39,7 @@ export const seo = {
 
 export const hero = {
   lead: 'I study how neural networks read images taken from above, and how to keep them accurate without making them huge.',
-  now: "I am a final-year computer science student at the University of Gujrat, Pakistan. I am looking for a funded master's or research position in computer vision from autumn 2027.",
+  now: 'I am a final-year computer science student at the University of Gujrat, Pakistan.',
 };
 
 export const lenses = [
@@ -228,7 +228,7 @@ export const background = {
 
 export const contact = {
   title: 'Working on vision for remote sensing or medicine?',
-  text: 'I would like to hear from supervisors, labs and scholarship programmes. I can share my CV, transcript and manuscripts by email.',
+  text: "I am looking for a funded master's or research position in computer vision from autumn 2027, and I would like to hear from supervisors, labs and scholarship programmes. I can share my CV, transcript and manuscripts by email.",
   note: 'The land on this page is drawn by code. The lens filters are real and run in your browser.',
 };
 
