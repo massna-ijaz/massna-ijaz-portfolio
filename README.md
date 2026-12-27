@@ -61,7 +61,7 @@ To add a "Download my CV" button, put the PDF in `public` and write its name aft
 | `src/data` | All the text |
 | `scripts` | The build, which writes the finished text into the page, and the search data |
 
-- The full text is in the HTML before any script runs, with schema.org data for the person, the paper and the projects. `llms.txt` is a plain summary for AI assistants, with short answers about who he is that are not on the page.
+- The full text is in the HTML before any script runs, with schema.org data for the person, the paper and the projects. `llms.txt` is a plain summary for AI assistants, with short questions and answers.
 - Everything works with a keyboard and a screen reader, the animation can be paused, and visitors who ask for less motion get a still picture.
 - The landscape is code. Besides HTML, CSS and JavaScript, a visitor loads only the photo, the font and the tab icon.
 
