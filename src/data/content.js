@@ -19,6 +19,7 @@ export const person = {
 
 // What search engines, AI assistants and link previews get. None of this is shown on the page.
 export const seo = {
+  home: 'massna-ijaz-portfolio.vercel.app',
   title: 'Massna Ijaz, Machine Learning and Deep Learning Engineer',
   description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
   bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',

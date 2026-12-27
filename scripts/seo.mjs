@@ -4,13 +4,20 @@ import { hero, person, projects, publication, questions, research, seo } from '.
 
 const NAME = `${person.first} ${person.last}`;
 
-// Vercel tells every build which domain the site lives on, so the address is right from the
-// first deploy and follows a new domain by itself. On another host, set SITE_URL.
-function address() {
-  const host = process.env.SITE_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// Vercel tells every build which domain the site lives on. A new domain can take hours before it
+// opens, and until then search engines keep getting the first address. On another host, set SITE_URL.
+async function address() {
+  const full = (host) => {
+    const { href } = new URL(/^https?:/.test(host) ? host : `https://${host}`);
+    return href.endsWith('/') ? href : `${href}/`;
+  };
+  if (process.env.SITE_URL) return full(process.env.SITE_URL);
+  const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
   if (!host) return '';
-  const { href } = new URL(/^https?:/.test(host) ? host : `https://${host}`);
-  return href.endsWith('/') ? href : `${href}/`;
+  if (host.endsWith('.vercel.app')) return full(host);
+  const opens = await fetch(full(host), { signal: AbortSignal.timeout(8000) }).then((r) => (r.headers.get('server') === 'Vercel' ? new URL('/', r.url).href : ''), () => '');
+  if (!opens) console.warn(`${host} does not open yet, so the search data says ${seo.home}. Deploy again once it does.`);
+  return opens || full(seo.home);
 }
 
 // schema.org data: who this is, what he published and what he built.
@@ -79,8 +86,8 @@ ${seo.profiles.map((p) => `- [Profile on ${new URL(p).host.replace('www.', '')}]
 const meta = (name, content) => ({ tag: 'meta', attrs: { [name.includes(':') && !name.startsWith('twitter') ? 'property' : 'name']: name, content } });
 const link = (attrs) => ({ tag: 'link', attrs });
 
-export default function seoPlugin({ single = false } = {}) {
-  const url = single ? '' : address();
+export default async function seoPlugin({ single = false } = {}) {
+  const url = single ? '' : await address();
   return {
     name: 'seo',
     transformIndexHtml: {

@@ -37,7 +37,7 @@ npm run dev
 
 On [Vercel](https://vercel.com/new), import this repository and press Deploy. There is nothing to set up: Vercel finds Vite, runs `npm run build` and serves `dist`.
 
-The canonical address, the sitemap, `robots.txt` and the picture for shared links follow the domain of the Vercel project. After you add a domain of your own, redeploy once so that they pick it up. If the site should use one certain address, for example the one with `www`, set the environment variable `SITE_URL` to it.
+The canonical address, the sitemap, `robots.txt` and the picture for shared links follow the domain of the Vercel project. After you add a domain of your own, wait until it opens in the browser and then redeploy once so that they pick it up. If the site should use one certain address, for example the one with `www`, set the environment variable `SITE_URL` to it.
 
 ## Change it
 
