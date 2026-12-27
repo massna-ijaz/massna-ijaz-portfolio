@@ -25,6 +25,9 @@ export const seo = {
   region: 'Punjab',
   country: 'PK',
   topics: ['Machine learning', 'Deep learning', 'Computer vision', 'Remote sensing', 'Image classification', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation', 'AI agents'],
+  // Pages about me on other sites that the page itself does not link to.
+  profiles: ['https://www.semanticscholar.org/author/Massna-Ijaz/2589316323'],
+  created: '2026-12-25T23:42:53+05:00',
   picture: 'Massna Ijaz in front of a drawn aerial landscape, with a square lens that shows part of it in infrared',
   // The code Google Search Console gives you under "HTML tag", for example: google: 'AbC123...'
   google: null,
@@ -227,11 +230,11 @@ export const about = {
   list: [
     {
       question: 'What has he built as a machine learning engineer?',
-      answer: 'Four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. He was also an AI engineer intern at Zylo Technologies in Lahore from June to September 2026, where he delivered SmartDine AI.',
+      answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
     },
     {
       question: 'What has he done as a deep learning engineer?',
-      answer: 'He trained 16 networks on satellite and aerial images from UC Merced and EuroSAT and tested 96 configurations that combine them. The best one gained 3.02 points on UC Merced over a single network chosen on validation data. He is now testing attention in networks under 4 million parameters and building a model for breast cancer screening.',
+      answer: 'Massna Ijaz trained 16 networks on satellite and aerial images from UC Merced and EuroSAT and tested 96 configurations that combine them. The best one gained 3.02 points on UC Merced over a single network chosen on validation data. He is now testing attention in networks under 4 million parameters and building a model for breast cancer screening.',
     },
     {
       question: 'What has Massna Ijaz published?',
