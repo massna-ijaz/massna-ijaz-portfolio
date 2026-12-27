@@ -220,6 +220,34 @@ export const background = {
   ],
 };
 
+// The short version, as questions people ask about me. Search engines and AI assistants get the same text.
+export const about = {
+  title: 'Who is Massna Ijaz?',
+  text: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan. He is a final-year computer science student at the University of Gujrat, and this is his website.',
+  list: [
+    {
+      question: 'What has he built as a machine learning engineer?',
+      answer: 'Four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. He was also an AI engineer intern at Zylo Technologies in Lahore from June to September 2026, where he delivered SmartDine AI.',
+    },
+    {
+      question: 'What has he done as a deep learning engineer?',
+      answer: 'He trained 16 networks on satellite and aerial images from UC Merced and EuroSAT and tested 96 configurations that combine them. The best one gained 3.02 points on UC Merced over a single network chosen on validation data. He is now testing attention in networks under 4 million parameters and building a model for breast cancer screening.',
+    },
+    {
+      question: 'What has Massna Ijaz published?',
+      answer: 'He is a co-author of a systematic literature review of agentic AI systems that prevent, detect and mitigate cyber attacks in critical infrastructure. The Kashf Journal of Multidisciplinary Research published it in December 2025 (DOI 10.71146/kjmr713).',
+    },
+    {
+      question: 'Where does Massna Ijaz study?',
+      answer: 'At the University of Gujrat in Pakistan, on its Mandi Bahauddin campus. He started the BS in Computer Science in 2023 and is due to finish in June 2027.',
+    },
+    {
+      question: 'How can I contact Massna Ijaz?',
+      answer: `Write to ${person.email}, or find him on LinkedIn, GitHub and ORCID. He is looking for a funded master's or research position in computer vision from autumn 2027.`,
+    },
+  ],
+};
+
 export const contact = {
   title: 'Working on vision for remote sensing or medicine?',
   text: 'I would like to hear from supervisors, labs and scholarship programmes. I can share my CV, transcript and manuscripts by email.',

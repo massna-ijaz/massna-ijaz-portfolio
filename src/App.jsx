@@ -1,3 +1,4 @@
+import About from './components/About.jsx';
 import Background from './components/Background.jsx';
 import Contact from './components/Contact.jsx';
 import Hero from './components/Hero.jsx';
@@ -19,6 +20,7 @@ export default function App() {
         <Publication />
         <Projects />
         <Background />
+        <About />
         <Contact />
       </main>
     </>
