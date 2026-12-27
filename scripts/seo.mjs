@@ -16,7 +16,7 @@ function address() {
 
 // schema.org data: who this is, the questions about him, what he published and what he built.
 function facts(url) {
-  const me = { '@id': `${url}#massna-ijaz` }, photo = { '@type': 'ImageObject', url: `${url}massna-ijaz-photo.jpg`, width: 460, height: 460, caption: NAME };
+  const me = { '@id': `${url}#massna-ijaz` }, photo = { '@type': 'ImageObject', url: `${url}massna-ijaz-photo.jpg`, caption: NAME };
   const journal = { '@type': 'Periodical', name: publication.journal };
   return {
     '@context': 'https://schema.org',
