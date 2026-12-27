@@ -17,13 +17,14 @@ export const person = {
 
 // What search engines and link previews show.
 export const seo = {
-  title: 'Massna Ijaz, Computer Vision Researcher in Remote Sensing',
-  description: 'Massna Ijaz is a computer science student at the University of Gujrat, Pakistan. He researches deep learning for remote sensing and medical images.',
-  job: 'Computer vision researcher',
-  university: 'University of Gujrat',
+  title: 'Massna Ijaz, Machine Learning and Deep Learning Engineer',
+  description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
+  jobs: ['Machine learning engineer', 'Deep learning engineer', 'Computer vision researcher'],
+  university: { name: 'University of Gujrat', page: 'https://en.wikipedia.org/wiki/University_of_Gujrat' },
+  town: 'Phalia',
   region: 'Punjab',
   country: 'PK',
-  topics: ['Computer vision', 'Remote sensing', 'Deep learning', 'Image classification', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation'],
+  topics: ['Machine learning', 'Deep learning', 'Computer vision', 'Remote sensing', 'Image classification', 'Feature fusion', 'Attention mechanisms', 'Medical image analysis', 'Retrieval-augmented generation', 'AI agents'],
   picture: 'Massna Ijaz in front of a drawn aerial landscape, with a square lens that shows part of it in infrared',
   // The code Google Search Console gives you under "HTML tag", for example: google: 'AbC123...'
   google: null,

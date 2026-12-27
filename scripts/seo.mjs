@@ -15,22 +15,22 @@ function address() {
 
 // schema.org data: who this is, what he published and what he built.
 function facts(url) {
-  const me = { '@id': `${url}#massna-ijaz` }, image = url && `${url}massna-ijaz.jpg`;
+  const me = { '@id': `${url}#massna-ijaz` }, photo = { '@type': 'ImageObject', url: `${url}massna-ijaz-photo.jpg`, width: 460, height: 460, caption: NAME };
   const journal = { '@type': 'Periodical', name: publication.journal };
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last,
-        ...(url && { url, image }), email: `mailto:${person.email}`, jobTitle: seo.job, description: seo.description,
-        affiliation: { '@type': 'CollegeOrUniversity', name: seo.university },
-        address: { '@type': 'PostalAddress', addressRegion: seo.region, addressCountry: seo.country },
+        ...(url && { url, image: photo }), email: `mailto:${person.email}`, jobTitle: seo.jobs, description: seo.description,
+        affiliation: { '@type': 'CollegeOrUniversity', name: seo.university.name, sameAs: seo.university.page },
+        address: { '@type': 'PostalAddress', addressLocality: seo.town, addressRegion: seo.region, addressCountry: seo.country },
         knowsAbout: seo.topics, sameAs: person.links.map((l) => l.url),
       },
       { '@type': 'WebSite', '@id': `${url}#site`, name: NAME, inLanguage: 'en', publisher: me, ...(url && { url }) },
       {
         '@type': 'ProfilePage', '@id': `${url}#page`, name: seo.title, description: seo.description, inLanguage: 'en',
-        isPartOf: { '@id': `${url}#site` }, mainEntity: me, ...(url && { url, primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 } }),
+        isPartOf: { '@id': `${url}#site` }, mainEntity: me, ...(url && { url, primaryImageOfPage: photo }),
       },
       {
         '@type': 'ScholarlyArticle', headline: publication.title, name: publication.title, url: publication.url, datePublished: publication.published,
