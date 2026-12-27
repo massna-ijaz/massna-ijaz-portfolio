@@ -1,6 +1,6 @@
-# Massna Ijaz, research portfolio
+# Massna Ijaz, machine learning and deep learning engineer
 
-The website of [Massna Ijaz](https://github.com/massna-ijaz), a computer science student at the University of Gujrat, Pakistan, who does research in **computer vision**, **remote sensing** and **medical imaging**. It is a single page built with **React 19** and **Vite**, without a UI library.
+This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is a single page built with **React 19** and **Vite**, without a UI library.
 
 **Live site:** https://massna-ijaz-portfolio.vercel.app
 
@@ -8,14 +8,15 @@ The website of [Massna Ijaz](https://github.com/massna-ijaz), a computer science
 
 ## What is on the page
 
-- **A living aerial landscape.** Fields, a river, houses, traffic, boats and a plane are drawn by code on a canvas, by day and by night.
-- **A lens with real image filters.** False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
-- **Three research figures to try.** Sixteen networks shown as fields, sized by the features they add. Squeeze-and-excitation attention in four steps. Twenty votes that decide when a cancer screening model should ask a person.
-- **Publication, projects and timeline.** Citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
+- An aerial landscape drawn by code on a canvas: fields, a river, houses, traffic, boats and a plane, by day and by night.
+- A lens with real image filters. False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
+- Three research figures to try: sixteen networks shown as fields, sized by the features they add, squeeze-and-excitation attention in four steps, and twenty votes that decide when a cancer screening model should ask a person.
+- The publication with citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
+- An About section that answers what people ask about him: who he is, what he has built and published, where he studies and how to reach him.
 
 | Day | Night |
 | --- | --- |
-| ![Portfolio of Massna Ijaz by day, with an infrared lens over the portrait](docs/day.jpg) | ![The same page by night, with lit houses and a lit highway](docs/night.jpg) |
+| ![Portfolio of Massna Ijaz by day, with a square lens that shows the land in infrared](docs/day.jpg) | ![The same page by night, with lit houses and a lit highway](docs/night.jpg) |
 
 ## Run it
 
@@ -46,6 +47,8 @@ The canonical address, the sitemap, `robots.txt` and the picture for shared link
 | Any text, link, project or date, and what search engines show | `src/data/content.js` |
 | The photo | `src/assets/massna-ijaz.webp`, a cut-out with a transparent background |
 | The picture for shared links | `public/massna-ijaz.jpg`, 1200 by 630 pixels |
+| The small photo in the browser tab | `public/favicon.ico`, `public/favicon-192.png` and `public/apple-touch-icon.png` |
+| The square photo for search engines | `public/massna-ijaz-photo.jpg` |
 | Colours for day and night | the top of `src/styles/base.css` |
 
 To add a "Download my CV" button, put the PDF in `public` and write its name after `cv:` in `src/data/content.js`.
@@ -59,8 +62,8 @@ To add a "Download my CV" button, put the PDF in `public` and write its name aft
 | `src/data` | All the text |
 | `scripts` | The build, which writes the finished text into the page, and the search data |
 
-- **Easy to find.** The full text is in the HTML before any script runs, with schema.org data for the person, the paper and the projects.
-- **Easy to use.** Everything works with a keyboard and a screen reader, the animation can be paused, and visitors who ask for less motion get a still picture.
-- **Light.** The landscape is code, so the photo, the font and one share picture are the only files besides HTML, CSS and JavaScript.
+- The full text is in the HTML before any script runs, with schema.org data for the person, the questions about him, the paper and the projects. The same text is in `llms.txt`, a plain summary for AI assistants.
+- Everything works with a keyboard and a screen reader, the animation can be paused, and visitors who ask for less motion get a still picture.
+- The landscape is code. Besides HTML, CSS and JavaScript, a visitor loads only the photo, the font and the tab icon.
 
 The font is [Overpass](https://overpassfont.org), under the SIL Open Font License.
