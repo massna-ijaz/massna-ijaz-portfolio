@@ -1,9 +1,8 @@
 // Gives search engines and link previews what they need, from the same text as the page.
 import { readFileSync } from 'node:fs';
-import { about, hero, person, projects, publication, research, seo } from '../src/data/content.js';
+import { hero, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
 const NAME = `${person.first} ${person.last}`;
-const QUESTIONS = [{ question: about.title, answer: about.text }, ...about.list];
 
 // Vercel tells every build which domain the site lives on, so the address is right from the
 // first deploy and follows a new domain by itself. On another host, set SITE_URL.
@@ -14,7 +13,7 @@ function address() {
   return href.endsWith('/') ? href : `${href}/`;
 }
 
-// schema.org data: who this is, the questions about him, what he published and what he built.
+// schema.org data: who this is, what he published and what he built.
 function facts(url) {
   const me = { '@id': `${url}#massna-ijaz` }, photo = { '@type': 'ImageObject', url: `${url}massna-ijaz-photo.jpg`, caption: NAME };
   const journal = { '@type': 'Periodical', name: publication.journal };
@@ -23,7 +22,7 @@ function facts(url) {
     '@graph': [
       {
         '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last,
-        ...(url && { url, image: photo }), email: `mailto:${person.email}`, jobTitle: seo.jobs, description: seo.description,
+        ...(url && { url, image: photo }), email: `mailto:${person.email}`, jobTitle: seo.jobs, description: seo.bio,
         affiliation: { '@type': 'CollegeOrUniversity', name: seo.university.name, sameAs: seo.university.page },
         address: { '@type': 'PostalAddress', addressLocality: seo.town, addressRegion: seo.region, addressCountry: seo.country },
         knowsAbout: seo.topics, sameAs: [...person.links.map((l) => l.url), ...seo.profiles],
@@ -32,10 +31,6 @@ function facts(url) {
       {
         '@type': 'ProfilePage', '@id': `${url}#page`, name: seo.title, description: seo.description, inLanguage: 'en',
         isPartOf: { '@id': `${url}#site` }, mainEntity: me, dateCreated: seo.created, dateModified: new Date().toISOString(), ...(url && { url, primaryImageOfPage: photo }),
-      },
-      {
-        '@type': 'FAQPage', '@id': `${url}#about`, name: about.title, inLanguage: 'en', about: me, isPartOf: { '@id': `${url}#page` },
-        mainEntity: QUESTIONS.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
       },
       {
         '@type': 'ScholarlyArticle', headline: publication.title, name: publication.title, url: publication.url, datePublished: publication.published,
@@ -56,9 +51,9 @@ function summary(url) {
 
 > ${seo.description}
 
-${hero.role}. ${plain(hero.lead)} ${plain(hero.now)}
+${plain(hero.lead)} ${plain(hero.now)}
 
-${QUESTIONS.map((q) => `## ${q.question}\n\n${q.answer}`).join('\n\n')}
+${questions.map((q) => `## ${q.question}\n\n${q.answer}`).join('\n\n')}
 
 ## Research
 

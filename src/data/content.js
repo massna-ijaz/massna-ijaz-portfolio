@@ -5,6 +5,8 @@ export const person = {
   first: 'Massna',
   last: 'Ijaz',
   email: 'massnacreator1322@gmail.com',
+  // What the photo is, for screen readers and image search.
+  photo: 'Portrait of Massna Ijaz, machine learning and deep learning engineer',
   links: [
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/massna-ijaz-ba7278398/' },
     { name: 'GitHub', url: 'https://github.com/massna-ijaz' },
@@ -15,10 +17,11 @@ export const person = {
   cv: null,
 };
 
-// What search engines and link previews show.
+// What search engines, AI assistants and link previews get. None of this is shown on the page.
 export const seo = {
   title: 'Massna Ijaz, Machine Learning and Deep Learning Engineer',
   description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
+  bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
   jobs: ['Machine learning engineer', 'Deep learning engineer', 'Computer vision researcher'],
   university: { name: 'University of Gujrat', page: 'https://en.wikipedia.org/wiki/University_of_Gujrat' },
   town: 'Phalia',
@@ -34,7 +37,6 @@ export const seo = {
 };
 
 export const hero = {
-  role: 'Machine learning and deep learning engineer',
   lead: 'I study how neural networks read images taken from above, and how to keep them accurate without making them huge.',
   now: "I am a final-year computer science student at the University of Gujrat, Pakistan. I am looking for a funded master's or research position in computer vision from autumn 2027.",
 };
@@ -223,36 +225,36 @@ export const background = {
   ],
 };
 
-// The short version, as questions people ask about me. Search engines and AI assistants get the same text.
-export const about = {
-  title: 'Who is Massna Ijaz?',
-  text: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan. He is a final-year computer science student at the University of Gujrat, and this is his website.',
-  list: [
-    {
-      question: 'What has he built as a machine learning engineer?',
-      answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
-    },
-    {
-      question: 'What has he done as a deep learning engineer?',
-      answer: 'Massna Ijaz trained 16 networks on satellite and aerial images from UC Merced and EuroSAT and tested 96 configurations that combine them. The best one gained 3.02 points on UC Merced over a single network chosen on validation data. He is now testing attention in networks under 4 million parameters and building a model for breast cancer screening.',
-    },
-    {
-      question: 'What has Massna Ijaz published?',
-      answer: 'He is a co-author of a systematic literature review of agentic AI systems that prevent, detect and mitigate cyber attacks in critical infrastructure. The Kashf Journal of Multidisciplinary Research published it in December 2025 (DOI 10.71146/kjmr713).',
-    },
-    {
-      question: 'Where does Massna Ijaz study?',
-      answer: 'At the University of Gujrat in Pakistan, on its Mandi Bahauddin campus. He started the BS in Computer Science in 2023 and is due to finish in June 2027.',
-    },
-    {
-      question: 'How can I contact Massna Ijaz?',
-      answer: `Write to ${person.email}, or find him on LinkedIn, GitHub and ORCID. He is looking for a funded master's or research position in computer vision from autumn 2027.`,
-    },
-  ],
-};
-
 export const contact = {
   title: 'Working on vision for remote sensing or medicine?',
   text: 'I would like to hear from supervisors, labs and scholarship programmes. I can share my CV, transcript and manuscripts by email.',
   note: 'The land on this page is drawn by code. The lens filters are real and run in your browser.',
 };
+
+// Short answers about me for llms.txt, the summary that AI assistants read. They are not shown on the page.
+export const questions = [
+  {
+    question: 'Who is Massna Ijaz?',
+    answer: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan. He is a final-year computer science student at the University of Gujrat, and this is his website.',
+  },
+  {
+    question: 'What has he built as a machine learning engineer?',
+    answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
+  },
+  {
+    question: 'What has he done as a deep learning engineer?',
+    answer: 'Massna Ijaz trained 16 networks on satellite and aerial images from UC Merced and EuroSAT and tested 96 configurations that combine them. The best one gained 3.02 points on UC Merced over a single network chosen on validation data. He is now testing attention in networks under 4 million parameters and building a model for breast cancer screening.',
+  },
+  {
+    question: 'What has Massna Ijaz published?',
+    answer: 'He is a co-author of a systematic literature review of agentic AI systems that prevent, detect and mitigate cyber attacks in critical infrastructure. The Kashf Journal of Multidisciplinary Research published it in December 2025 (DOI 10.71146/kjmr713).',
+  },
+  {
+    question: 'Where does Massna Ijaz study?',
+    answer: 'At the University of Gujrat in Pakistan, on its Mandi Bahauddin campus. He started the BS in Computer Science in 2023 and is due to finish in June 2027.',
+  },
+  {
+    question: 'How can I contact Massna Ijaz?',
+    answer: `Write to ${person.email}, or find him on LinkedIn, GitHub and ORCID. He is looking for a funded master's or research position in computer vision from autumn 2027.`,
+  },
+];

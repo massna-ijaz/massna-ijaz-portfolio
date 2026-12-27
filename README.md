@@ -12,7 +12,6 @@ This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine 
 - A lens with real image filters. False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
 - Three research figures to try: sixteen networks shown as fields, sized by the features they add, squeeze-and-excitation attention in four steps, and twenty votes that decide when a cancer screening model should ask a person.
 - The publication with citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
-- An About section that answers what people ask about him: who he is, what he has built and published, where he studies and how to reach him.
 
 | Day | Night |
 | --- | --- |
@@ -62,7 +61,7 @@ To add a "Download my CV" button, put the PDF in `public` and write its name aft
 | `src/data` | All the text |
 | `scripts` | The build, which writes the finished text into the page, and the search data |
 
-- The full text is in the HTML before any script runs, with schema.org data for the person, the questions about him, the paper and the projects. The same text is in `llms.txt`, a plain summary for AI assistants.
+- The full text is in the HTML before any script runs, with schema.org data for the person, the paper and the projects. `llms.txt` is a plain summary for AI assistants, with short answers about who he is that are not on the page.
 - Everything works with a keyboard and a screen reader, the animation can be paused, and visitors who ask for less motion get a still picture.
 - The landscape is code. Besides HTML, CSS and JavaScript, a visitor loads only the photo, the font and the tab icon.
 
