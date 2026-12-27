@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import portrait from '../assets/massna-ijaz.webp';
 import { createScene } from '../scene/engine.js';
 import { CLASSES } from '../scene/filters.js';
-import { person } from '../data/content.js';
+import { hero, person } from '../data/content.js';
 
 export default function Scene({ mode, night, paused }) {
   const box = useRef(null), land = useRef(null), lens = useRef(null), face = useRef(null), scene = useRef(null), bars = useRef([]);
@@ -18,7 +18,7 @@ export default function Scene({ mode, night, paused }) {
   return (
     <div className="scene" ref={box}>
       <canvas className="land" ref={land} aria-hidden="true" />
-      <img className="portrait" ref={face} src={portrait} alt={`Portrait of ${person.first} ${person.last}`} width="546" height="504" fetchPriority="high" />
+      <img className="portrait" ref={face} src={portrait} alt={`Portrait of ${person.first} ${person.last}, ${hero.role.toLowerCase()}`} width="546" height="504" fetchPriority="high" />
       <canvas className="lens" ref={lens} aria-hidden="true" />
       <div className="shares" data-on={mode === 'cover'} aria-hidden="true">
         {CLASSES.map((c, i) => (

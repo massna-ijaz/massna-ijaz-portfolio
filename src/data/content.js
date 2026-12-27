@@ -30,6 +30,7 @@ export const seo = {
 };
 
 export const hero = {
+  role: 'Machine learning and deep learning engineer',
   lead: 'I study how neural networks read images taken from above, and how to keep them accurate without making them huge.',
   now: "I am a final-year computer science student at the University of Gujrat, Pakistan. I am looking for a funded master's or research position in computer vision from autumn 2027.",
 };

@@ -11,6 +11,7 @@ export default function Hero({ night }) {
     <section className="hero" id="top" aria-label="Introduction">
       <div className="intro">
         <SharpName words={[person.first, person.last]} />
+        <p className="role">{hero.role}</p>
         <p className="lead">{hero.lead}</p>
         <p className="now">{hero.now}</p>
         <div className="btns">
