@@ -92,8 +92,8 @@ export default function seoPlugin({ single = false } = {}) {
           ...(seo.google ? [meta('google-site-verification', seo.google)] : []),
           ...(font ? [link({ rel: 'preload', href: `/${font}`, as: 'font', type: 'font/woff2', crossorigin: '' })] : []),
           ...(single
-            ? [link({ rel: 'icon', href: `data:image/svg+xml,${encodeURIComponent(readFileSync(new URL('../public/favicon.svg', import.meta.url), 'utf8').trim())}` })]
-            : [link({ rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' }), link({ rel: 'icon', href: '/favicon.png', sizes: '96x96', type: 'image/png' }), link({ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' })]),
+            ? [link({ rel: 'icon', href: `data:image/x-icon;base64,${readFileSync(new URL('../public/favicon.ico', import.meta.url), 'base64')}` })]
+            : [link({ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }), link({ rel: 'icon', href: '/favicon-192.png', sizes: '192x192', type: 'image/png' }), link({ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' })]),
           meta('og:type', 'profile'),
           meta('og:site_name', NAME),
           meta('og:title', seo.title),
