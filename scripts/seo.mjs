@@ -1,8 +1,9 @@
 // Gives search engines and link previews what they need, from the same text as the page.
 import { readFileSync } from 'node:fs';
-import { hero, person, projects, publication, questions, research, seo } from '../src/data/content.js';
+import { hero, kasauti, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
 const NAME = `${person.first} ${person.last}`;
+const library = projects.list.find((p) => p.page);
 
 // Vercel tells every build which domain the site lives on. A new domain can take hours before it
 // opens, and until then search engines keep getting the first address. On another host, set SITE_URL.
@@ -45,7 +46,33 @@ function facts(url) {
         identifier: { '@type': 'PropertyValue', propertyID: 'DOI', value: publication.doi },
         isPartOf: { '@type': 'PublicationIssue', issueNumber: publication.issue, isPartOf: { '@type': 'PublicationVolume', volumeNumber: publication.volume, isPartOf: journal } },
       },
-      ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
+      ...projects.list.map((p) => ({ '@type': 'SoftwareSourceCode', ...(p === library && url && inside(url).library), name: p.name, description: p.text, codeRepository: p.url, keywords: p.tools, author: me })),
+    ],
+  };
+}
+
+// The page about the library, and the id that ties what both pages say about it together.
+const inside = (url) => {
+  const page = new URL(library.page, url).href;
+  return { page, library: { '@id': `${page}#library`, url: page } };
+};
+
+// schema.org data for that page.
+function libraryFacts(url) {
+  if (!url) return null;
+  const { page, library: id } = inside(url), site = { '@id': `${url}#site` };
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: ['massnaijaz-kasauti', 'کسوٹی'], description: kasauti.description,
+        codeRepository: library.url, sameAs: kasauti.pypi, programmingLanguage: 'Python', runtimePlatform: 'Python 3.10 or newer', license: 'https://opensource.org/license/mit',
+        keywords: 'RAG, hallucination detection, grounding, faithfulness, retrieval metrics',
+        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
+      },
+      { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: kasauti.title, description: kasauti.description, inLanguage: 'en', isPartOf: site, mainEntity: { '@id': id['@id'] }, breadcrumb: { '@id': `${page}#path` } },
+      { '@type': 'WebSite', ...site, name: NAME, url },
+      { '@type': 'BreadcrumbList', '@id': `${page}#path`, itemListElement: [{ '@type': 'ListItem', position: 1, name: NAME, item: url }, { '@type': 'ListItem', position: 2, name: library.name, item: page }] },
     ],
   };
 }
@@ -72,7 +99,7 @@ ${studies.map((r) => `- ${r.title} ${plain(r.text.join(' '))} ${r.status}`).join
 
 ## Projects
 
-${projects.list.map((p) => `- [${p.name}](${p.url}): ${p.text} Built with ${p.tools}.`).join('\n')}
+${projects.list.map((p) => `- [${p.name}](${p.page ? new URL(p.page, url) : p.url}): ${p.text} Built with ${p.tools}.`).join('\n')}
 
 ## Links
 
@@ -92,11 +119,14 @@ export default async function seoPlugin({ single = false } = {}) {
     name: 'seo',
     transformIndexHtml: {
       order: 'post',
-      handler(html, { bundle }) {
+      handler(html, { bundle, path }) {
+        const page = path.startsWith(library.page)
+          ? { ...kasauti, type: 'website', url: url && inside(url).page, image: 'kasauti.jpg', facts: libraryFacts(url) }
+          : { ...seo, type: 'profile', url, image: 'massna-ijaz.jpg', facts: facts(url) };
         const font = !single && Object.keys(bundle ?? {}).find((f) => f.endsWith('.woff2'));
         return [
-          { tag: 'title', children: seo.title },
-          meta('description', seo.description),
+          { tag: 'title', children: page.title },
+          meta('description', page.description),
           meta('author', NAME),
           meta('robots', 'index, follow, max-image-preview:large'),
           ...(seo.google ? [meta('google-site-verification', seo.google)] : []),
@@ -104,25 +134,24 @@ export default async function seoPlugin({ single = false } = {}) {
           ...(single
             ? [link({ rel: 'icon', href: `data:image/x-icon;base64,${readFileSync(new URL('../public/favicon.ico', import.meta.url), 'base64')}` })]
             : [link({ rel: 'icon', href: '/favicon.ico', sizes: '16x16 32x32 48x48' }), link({ rel: 'icon', href: '/favicon-192.png', sizes: '192x192', type: 'image/png' }), link({ rel: 'apple-touch-icon', href: '/apple-touch-icon.png' })]),
-          meta('og:type', 'profile'),
+          meta('og:type', page.type),
           meta('og:site_name', NAME),
-          meta('og:title', seo.title),
-          meta('og:description', seo.description),
+          meta('og:title', page.title),
+          meta('og:description', page.description),
           meta('og:locale', 'en_US'),
-          meta('profile:first_name', person.first),
-          meta('profile:last_name', person.last),
+          ...(page.type === 'profile' ? [meta('profile:first_name', person.first), meta('profile:last_name', person.last)] : []),
           meta('twitter:card', 'summary_large_image'),
           ...(url
             ? [
-              link({ rel: 'canonical', href: url }),
-              meta('og:url', url),
-              meta('og:image', `${url}massna-ijaz.jpg`),
+              link({ rel: 'canonical', href: page.url }),
+              meta('og:url', page.url),
+              meta('og:image', `${url}${page.image}`),
               meta('og:image:width', '1200'),
               meta('og:image:height', '630'),
-              meta('og:image:alt', seo.picture),
+              meta('og:image:alt', page.picture),
             ]
             : []),
-          { tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(facts(url)).replaceAll('<', '\\u003c') },
+          ...(page.facts ? [{ tag: 'script', attrs: { type: 'application/ld+json' }, children: JSON.stringify(page.facts).replaceAll('<', '\\u003c') }] : []),
         ].map((t) => ({ ...t, injectTo: 'head' }));
       },
     },
@@ -131,7 +160,8 @@ export default async function seoPlugin({ single = false } = {}) {
       const file = (fileName, source) => this.emitFile({ type: 'asset', fileName, source });
       file('robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`);
       if (url) file('llms.txt', summary(url));
-      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${url}</loc><lastmod>${new Date().toISOString().slice(0, 10)}</lastmod></url>\n</urlset>\n`);
+      const today = new Date().toISOString().slice(0, 10), entry = (page) => `  <url><loc>${page}</loc><lastmod>${today}</lastmod></url>\n`;
+      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entry(url)}${entry(inside(url).page)}</urlset>\n`);
     },
   };
 }

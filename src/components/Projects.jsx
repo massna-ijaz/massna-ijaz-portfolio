@@ -5,10 +5,12 @@ import { Chevron } from './Icons.jsx';
 
 function Project({ data, first }) {
   const id = useId(), [open, setOpen] = useState(first);
+  // The single-file version of the site has no second page to open.
+  const page = import.meta.env.MODE !== 'single' && data.page;
   return (
     <li data-open={open}>
       <div className="head">
-        <h3>{data.name}</h3>
+        <h3>{page ? <a href={page}>{data.name}</a> : data.name}</h3>
         <div className="about"><p>{data.text}</p><p className="tools">{data.tools}</p></div>
         <div className="acts">
           <a href={data.url} aria-label={`View code of ${data.name}`}>View code</a>

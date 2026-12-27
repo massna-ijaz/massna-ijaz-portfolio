@@ -1,5 +1,11 @@
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App.jsx';
+import KasautiPage from './KasautiPage.jsx';
 
-export const render = () => renderToString(<StrictMode><App /></StrictMode>);
+const pages = { home: App, kasauti: KasautiPage };
+
+export const render = (name) => {
+  const Page = pages[name];
+  return renderToString(<StrictMode><Page /></StrictMode>);
+};

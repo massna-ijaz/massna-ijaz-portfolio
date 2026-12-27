@@ -1,5 +1,5 @@
-// Every word on the page lives here. Change the text, save, and the site updates.
-// Put **two stars** around words to make them bold.
+// Every word on the site lives here. Change the text, save, and the site updates.
+// Put **two stars** around words to make them bold, `ticks` around code, and write a link as [words](address).
 
 export const person = {
   first: 'Massna',
@@ -11,6 +11,7 @@ export const person = {
     { name: 'LinkedIn', url: 'https://www.linkedin.com/in/massna-ijaz-ba7278398/' },
     { name: 'GitHub', url: 'https://github.com/massna-ijaz' },
     { name: 'ORCID', url: 'https://orcid.org/0009-0000-2109-1894' },
+    { name: 'PyPI', url: 'https://pypi.org/user/massnaijaz/' },
   ],
   // To show a "Download my CV" button, put the PDF in the public folder and write its name here,
   // for example: cv: 'Massna_Ijaz_CV.pdf'
@@ -147,6 +148,14 @@ export const projects = {
   intro: 'Most of these are language model systems from my internship and coursework. The code is on GitHub.',
   list: [
     {
+      name: 'Kasauti',
+      text: 'My Python library that finds hallucinations in RAG answers without calling a language model. It checks every sentence against the retrieved passages.',
+      tools: 'Python, PyPI, GitHub Actions',
+      url: 'https://github.com/massna-ijaz/kasauti',
+      page: '/kasauti/',
+      flow: [['Answer', 'Passages'], ['Split into sentences'], ['Drop grammar words'], ['Look up every word'], ['Backed', 'Flagged']],
+    },
+    {
       name: 'Hybrid RAG research assistant',
       text: 'Answers questions about research papers and shows the passages behind each answer. It can search by meaning, by exact words or both.',
       tools: 'LangChain, Qdrant, BM25, Voyage AI, FastAPI, Next.js',
@@ -189,6 +198,82 @@ export const projects = {
       flow: [['Orders'], ['Kitchen', 'Stock'], ['Financial reports', 'Demand forecast'], ['Assistant with evidence']],
     },
   ],
+};
+
+// The page about my Python library, at /kasauti/.
+export const kasauti = {
+  title: 'Kasauti: RAG hallucination detection in Python | Massna Ijaz',
+  description: 'Kasauti is a Python library by Massna Ijaz that marks the sentences in a RAG answer your passages do not back. No LLM, no API key, about 1 ms per answer.',
+  picture: 'The word Kasauti in Urdu, written in gold on a black touchstone, with the command pip install massnaijaz-kasauti',
+  command: 'pip install massnaijaz-kasauti',
+  pypi: 'https://pypi.org/project/massnaijaz-kasauti/',
+  sections: [['/', 'Massna Ijaz'], ['top', 'Kasauti'], ['how', 'How it decides'], ['code', 'In your code'], ['accuracy', 'Accuracy'], ['limits', 'Limits']],
+  lead: 'A Python library that finds hallucinations in RAG answers. It checks every sentence against the retrieved passages and calls no language model.',
+  now: 'The name is Urdu for touchstone, the dark stone on which gold is rubbed to see how pure it is. The library is free under the MIT license and needs Python 3.10 or newer.',
+  // What the library really says about each answer. Run check(answer, passages) again after you change one.
+  passages: ['The UC Merced Land Use dataset holds 2,100 aerial images. It has 21 classes with 100 images each.', 'Every image is 256 by 256 pixels.'],
+  grammar: ['has', 'in', 'with', 'each', 'they', 'were', 'by', 'the'],
+  answers: [
+    { id: 'number', name: 'Wrong number', answer: 'UC Merced has 2,100 aerial images in 45 classes.', missing: ['45'], score: 0.375, text: '45 is in no passage. A missing number or name counts as ten words, so the score drops to 0.38 and the sentence is flagged.' },
+    { id: 'invented', name: 'Made up', answer: 'They were taken by the Landsat 8 satellite in 2013.', missing: ['taken', 'Landsat', '8', 'satellite', '2013'], score: 0, text: 'None of these words has a source, so the score is 0 and the sentence is flagged.' },
+    { id: 'correct', name: 'Correct', answer: 'UC Merced has 2,100 aerial images in 21 classes.', missing: [], score: 1, text: 'Every word has a source, so the score is 1 and the sentence is backed.' },
+    { id: 'swapped', name: 'Slips through', answer: 'UC Merced has 100 classes with 21 images each.', missing: [], score: 1, text: 'The two numbers are swapped. Both are in the passage, so Kasauti backs this wrong sentence.' },
+  ],
+  how: {
+    title: 'How it finds hallucinations',
+    text: [
+      'Kasauti splits the answer into sentences. It drops grammar words such as “the” and “with”, and cuts word endings so that “images” matches “image”. Every word that is left is looked up in the passages. The score of a sentence is the share of words that were found, and a sentence under **0.5** is flagged.',
+      'A missing name or number counts as **ten words**. On the 5,034 training answers to questions in the RAGTruth benchmark, that weight raised the F1 score from 60.6 to 64.1.',
+    ],
+  },
+  code: {
+    title: 'Use it in Python',
+    text: [
+      'The package is called `massnaijaz-kasauti` on PyPI and `kasauti` in your code. It uses only the standard library of Python, so nothing else is installed with it.',
+      '`check` takes plain strings, so you can run it after LangChain, LlamaIndex or your own pipeline. `score_retrieval` measures the search step with precision, recall, MRR, nDCG and hit rate.',
+    ],
+    more: 'Read the documentation',
+    example: `from kasauti import check
+
+passages = ["UC Merced has 21 image classes."]
+answer = "It has 21 classes. It is from 2013."
+
+print(check(answer, passages))`,
+    output: `1 of 2 sentences backed (50%)
+[ok] It has 21 classes.
+     passage 1: "UC Merced has 21 image classes."
+[??] It is from 2013.
+     not in any passage: 2013`,
+  },
+  accuracy: {
+    title: 'How accurate is it?',
+    text: [
+      '[RAGTruth](https://github.com/ParticleMedia/RAGTruth) is a public benchmark: people marked every unsupported part of the answers that six language models wrote. I ran Kasauti on its test set, with 900 answers to questions and 900 news summaries.',
+      'On questions it catches **74.4%** of the bad answers (recall), and **39.9%** of the answers it flags are really bad (precision). Together that is an F1 score of **52.0**. On summaries the GPT-4-turbo prompt from the RAGTruth paper does better, with 47.6 against 42.9.',
+      'Kasauti flags 33% of the answers to questions. Use it as a first filter: a person or a stronger model then reads only those.',
+    ],
+    columns: ['Questions', 'Summaries'],
+    rows: [
+      ['Llama-2-13B, trained', 68.2, 59.1],
+      ['Kasauti', 52.0, 42.9],
+      ['GPT-4-turbo', 45.6, 47.6],
+      ['GPT-3.5-turbo', 30.8, 37.1],
+      ['Flag every answer', 30.2, 37.0],
+    ],
+    caption: 'F1 score in percent, higher is better. The Llama and GPT rows are from the [RAGTruth paper](https://arxiv.org/pdf/2401.00396): Llama-2-13B was trained on RAGTruth, and the GPT models were given a prompt. The paper does not say which release of the labels it used. For GPT-4-turbo on questions it prints 45.6, but its own precision and recall give 48.6.',
+  },
+  limits: {
+    title: 'Where it fails',
+    text: [
+      'Kasauti compares words and does not know what they mean. A wrong sentence made of words from the passages gets through, like “Slips through” in the figure above. The reverse happens too: when the passage says “Mangla Dam was completed in 1967”, the right answer “The dam was finished in the sixties” is flagged.',
+      'On news summaries it misses half of the bad ones, and I have measured it on English text only. Where a missed error is expensive, let a person or a language model read the answers as well.',
+    ],
+  },
+  author: {
+    title: 'Built by Massna Ijaz',
+    text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine).',
+    more: 'See my research and projects',
+  },
 };
 
 // Dates are written as year-month or year-month-day. Leave out "to" for things that are still going on.
@@ -241,6 +326,10 @@ export const questions = [
   {
     question: 'What has he built as a machine learning engineer?',
     answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
+  },
+  {
+    question: 'What is Kasauti?',
+    answer: 'Kasauti is a free Python library by Massna Ijaz that finds hallucinations in RAG answers without calling a language model. It checks every sentence of an answer against the retrieved passages and lists the words that have no source. It installs with "pip install massnaijaz-kasauti". On 900 answers to questions from the RAGTruth benchmark it caught 74.4% of the bad answers with a precision of 39.9%.',
   },
   {
     question: 'What has he done as a deep learning engineer?',

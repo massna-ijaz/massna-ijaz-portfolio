@@ -3,20 +3,21 @@ import { useBrowserEffect } from '../hooks.js';
 import { person } from '../data/content.js';
 import { Moon, Sun } from './Icons.jsx';
 
-const LINKS = [
+const HOME = [
   ['top', `${person.first} ${person.last}`], ['research', 'Research'], ['publication', 'Publication'],
   ['projects', 'Projects'], ['background', 'Background'], ['contact', 'Contact'],
 ];
 
-export default function Nav({ night, onToggle }) {
+// A link is the id of a section on this page, or an address that starts with a slash.
+export default function Nav({ links = HOME, night, onToggle }) {
   const list = useRef(null), marker = useRef(null), [here, setHere] = useState('top');
 
   // Which section is in the middle of the screen?
   useEffect(() => {
     const io = new IntersectionObserver((seen) => seen.forEach((e) => { if (e.isIntersecting) setHere(e.target.id); }), { rootMargin: '-45% 0px -50%' });
-    LINKS.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
+    links.forEach(([id]) => { const el = document.getElementById(id); if (el) io.observe(el); });
     return () => io.disconnect();
-  }, []);
+  }, [links]);
 
   // Slide the marker under that link, and keep the link in view on small screens.
   useBrowserEffect(() => {
@@ -36,7 +37,7 @@ export default function Nav({ night, onToggle }) {
   return (
     <nav className="nav" aria-label="Sections">
       <ul ref={list}>
-        {LINKS.map(([id, name]) => <li key={id}><a href={`#${id}`} aria-current={here === id ? 'true' : undefined}>{name}</a></li>)}
+        {links.map(([id, name]) => <li key={id}><a href={id[0] === '/' ? id : `#${id}`} aria-current={here === id ? 'true' : undefined}>{name}</a></li>)}
         <li className="marker" ref={marker} aria-hidden="true" />
       </ul>
       <button type="button" className="toggle" onClick={onToggle} aria-label={night ? 'Switch to day view' : 'Switch to night view'}>

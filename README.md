@@ -1,6 +1,6 @@
 # Massna Ijaz, machine learning and deep learning engineer
 
-This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is a single page built with **React 19** and **Vite**, without a UI library.
+This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is built with **React 19** and **Vite**, without a UI library. It has a home page and a page about [Kasauti](https://massnaijaz.xyz/kasauti/), his Python library that finds hallucinations in RAG answers.
 
 **Live site:** https://massnaijaz.xyz
 
@@ -12,6 +12,7 @@ This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine 
 - A lens with real image filters. False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
 - Three research figures to try: sixteen networks shown as fields, sized by the features they add, squeeze-and-excitation attention in four steps, and twenty votes that decide when a cancer screening model should ask a person.
 - The publication with citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
+- On the page about Kasauti, a touchstone that tests four answers: words with a source leave gold. The scores are the ones the library gives.
 
 | Day | Night |
 | --- | --- |
@@ -31,7 +32,7 @@ npm run dev
 | `npm run dev` | Opens the site for editing and updates it while you type |
 | `npm run build` | Makes the finished site in `dist` |
 | `npm run preview` | Shows the finished site |
-| `npm run build:single` | Puts the whole site into one file, `single/index.html`, that opens with a double-click |
+| `npm run build:single` | Puts the home page into one file, `single/index.html`, that opens with a double-click |
 
 ## Put it online
 
@@ -45,7 +46,7 @@ The canonical address, the sitemap, `robots.txt` and the picture for shared link
 | --- | --- |
 | Any text, link, project or date, and what search engines show | `src/data/content.js` |
 | The photo | `src/assets/massna-ijaz.webp`, a cut-out with a transparent background |
-| The picture for shared links | `public/massna-ijaz.jpg`, 1200 by 630 pixels |
+| The pictures for shared links | `public/massna-ijaz.jpg` and `public/kasauti.jpg`, 1200 by 630 pixels |
 | The small photo in the browser tab | `public/favicon.ico`, `public/favicon-192.png` and `public/apple-touch-icon.png` |
 | The square photo for search engines | `public/massna-ijaz-photo.jpg` |
 | Colours for day and night | the top of `src/styles/base.css` |
@@ -61,8 +62,8 @@ To add a "Download my CV" button, put the PDF in `public` and write its name aft
 | `src/data` | All the text |
 | `scripts` | The build, which writes the finished text into the page, and the search data |
 
-- The full text is in the HTML before any script runs, with schema.org data for the person, the paper and the projects. `llms.txt` is a plain summary for AI assistants, with short questions and answers.
+- The full text of both pages is in the HTML before any script runs, with schema.org data for the person, the paper, the projects and the library. `llms.txt` is a plain summary for AI assistants, with short questions and answers.
 - Everything works with a keyboard and a screen reader, the animation can be paused, and visitors who ask for less motion get a still picture.
 - The landscape is code. Besides HTML, CSS and JavaScript, a visitor loads only the photo, the font and the tab icon.
 
-The font is [Overpass](https://overpassfont.org), under the SIL Open Font License.
+The font is [Overpass](https://overpassfont.org), and the Urdu word is drawn from [Noto Nastaliq Urdu](https://github.com/notofonts/nastaliq). Both are under the SIL Open Font License.

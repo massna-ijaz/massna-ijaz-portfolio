@@ -17,6 +17,30 @@ export function useSeen({ margin = '0px', threshold = 0 } = {}) {
   return [ref, seen];
 }
 
+// Copies a text, and says for a moment what happened. "box" is the element that shows the text.
+export function useCopy(box) {
+  const [state, setState] = useState('');
+  useEffect(() => {
+    if (!state) return undefined;
+    const t = setTimeout(() => setState(''), 2600);
+    return () => clearTimeout(t);
+  }, [state]);
+  const copy = async (text) => {
+    try {
+      await navigator.clipboard.writeText(text);
+      setState('Copied');
+    } catch {
+      // Some browsers refuse this on a page opened from disk, so select the text and copy it the old way.
+      const range = document.createRange(), picked = getSelection();
+      range.selectNodeContents(box.current);
+      picked.removeAllRanges();
+      picked.addRange(range);
+      setState(document.execCommand('copy') ? 'Copied' : 'Press Ctrl+C');
+    }
+  };
+  return [state, copy, setState];
+}
+
 // Day or night. The first choice is made in index.html before anything is painted.
 export function useNight() {
   const [night, setNight] = useState(false);

@@ -5,14 +5,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'vite';
 
 const single = process.argv.includes('--single'), mode = single ? 'single' : 'production';
-const root = fileURLToPath(new URL('..', import.meta.url)), temp = `${root}node_modules/.prerender`, file = `${single ? 'single' : 'dist'}/index.html`;
+const root = fileURLToPath(new URL('..', import.meta.url)), temp = `${root}node_modules/.prerender`;
+const pages = single ? { home: 'single/index.html' } : { home: 'dist/index.html', kasauti: 'dist/kasauti/index.html' };
 
 await build({ root, mode });
 await build({ root, mode, logLevel: 'warn', build: { ssr: 'src/entry-server.jsx', outDir: temp, emptyOutDir: true, copyPublicDir: false } });
 
 const { render } = await import(pathToFileURL(`${temp}/entry-server.js`).href);
-const page = await readFile(root + file, 'utf8'), html = render();
-if (!page.includes('<!--app-->')) throw new Error('index.html has lost its <!--app--> marker');
-await writeFile(root + file, page.replace('<!--app-->', () => html));
+for (const [name, file] of Object.entries(pages)) {
+  const page = await readFile(root + file, 'utf8'), html = render(name);
+  if (!page.includes('<!--app-->')) throw new Error(`${file} has lost its <!--app--> marker`);
+  await writeFile(root + file, page.replace('<!--app-->', () => html));
+  console.log(`Ready: ${file}`);
+}
 await rm(temp, { recursive: true, force: true });
-console.log(`Ready: ${file}`);
