@@ -1,10 +1,13 @@
-import { background } from '../data/content.js';
+import { background, seo } from '../data/content.js';
 import Timeline from './Timeline.jsx';
 
 export default function Background() {
   return (
     <section className="back" id="background">
-      <h2>{background.title}</h2>
+      <div className="open">
+        <h2>{background.title}</h2>
+        <p><b>Short bio:</b> {seo.bio}</p>
+      </div>
       <Timeline groups={background.groups} />
       <div className="lists">
         {background.lists.map((l) => (

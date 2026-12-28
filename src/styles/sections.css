@@ -41,7 +41,7 @@
 
 /* ---------- background ---------- */
 .back { background: var(--panel); }
-.back h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.back > h2 { margin-bottom: clamp(2rem, 4vw, 3.5rem); }
 @property --now { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
 .timeline { --gap: clamp(1.5rem, 4vw, 4rem); --side: calc((100% - var(--gap)) * 5 / 12 + var(--gap)); --sweep: 2.4s; transition: --now calc(var(--sweep) * .86) linear; }
 .years { position: sticky; top: 3.5rem; z-index: 2; height: 3.9rem; margin-left: var(--side); background: var(--panel); font-weight: 650; line-height: 1; font-variant-numeric: tabular-nums; }

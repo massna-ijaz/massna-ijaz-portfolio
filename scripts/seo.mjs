@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { hero, libraries, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
-const NAME = `${person.first} ${person.last}`;
+const NAME = `${person.first} ${person.last}`, gender = `https://schema.org/${seo.gender}`;
 
 // The page of a library, and the id that ties what this page and the home page say about it together.
 const inside = (address, url) => {
@@ -34,7 +34,7 @@ function facts(url) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last,
+        '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last, gender,
         ...(url && { url, image: photo }), email: `mailto:${person.email}`, jobTitle: seo.jobs, description: seo.bio,
         affiliation: { '@type': 'CollegeOrUniversity', name: seo.university.name, sameAs: seo.university.page },
         address: { '@type': 'PostalAddress', addressLocality: seo.town, addressRegion: seo.region, addressCountry: seo.country },
@@ -66,7 +66,7 @@ function libraryFacts(library, about, url) {
         '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: about.aka, description: about.description,
         codeRepository: library.url, sameAs: about.pypi, programmingLanguage: 'Python', runtimePlatform: `Python ${about.python} or newer`, license: 'https://opensource.org/license/mit',
         keywords: about.keywords,
-        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
+        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
       },
       { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: about.title, description: about.description, inLanguage: 'en', isPartOf: site, mainEntity: { '@id': id['@id'] }, breadcrumb: { '@id': `${page}#path` } },
       { '@type': 'WebSite', ...site, name: NAME, url },
