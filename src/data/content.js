@@ -403,7 +403,7 @@ with Fehrist("notes.db") as index:
     how: {
       title: 'How it names a place',
       text: [
-        'Baaz runs a small neural network that I trained for my study of [attention in small networks](https://github.com/massna-ijaz/attention-placement-remote-sensing). It is an EfficientNet with 2.2 million parameters, and it learned from 68,770 pictures of the public dataset [MLRSNet](https://github.com/cugbrs/MLRSNet).',
+        'Baaz runs a small neural network that I trained for my study of attention in small networks. It is an EfficientNet with 2.2 million parameters, and it learned from 68,770 pictures of the public dataset [MLRSNet](https://github.com/cugbrs/MLRSNet).',
         'The network is a **4.4 MB** file inside the package. It runs on the CPU with ONNX Runtime, so you need no GPU, no PyTorch and no TensorFlow. One picture takes about **10 milliseconds** on two CPU cores.',
       ],
     },
