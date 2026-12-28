@@ -4,12 +4,13 @@ import Flow from './components/Flow.jsx';
 import FromAbove from './components/FromAbove.jsx';
 import Nav from './components/Nav.jsx';
 import Rich from './components/Rich.jsx';
+import Strands from './components/Strands.jsx';
 import Touchstone from './components/Touchstone.jsx';
 import { libraries, person, projects } from './data/content.js';
 import { words } from './data/words.js';
 import { useCopy, useNight } from './hooks.js';
 
-const figures = { kasauti: Touchstone, fehrist: CardIndex, baaz: FromAbove };
+const figures = { kasauti: Touchstone, fehrist: CardIndex, baaz: FromAbove, braid: Strands };
 const Text = ({ of }) => of.map((p) => <p key={p}><Rich>{p}</Rich></p>);
 
 // The page of one of my Python libraries. "id" is its name in the address.
@@ -24,7 +25,7 @@ export default function LibraryPage({ id }) {
       <main>
         <section className="hero library" id="top" aria-label="Introduction">
           <div className="intro">
-            <h1>{library.name}<svg className="urdu" viewBox={word.box} role="img" aria-label={`${library.name} in Urdu`}><path id="word" d={word.path} /></svg></h1>
+            <h1>{library.name}<svg className="urdu" viewBox={word.box} role="img" aria-label={word.label ?? `${library.name} in Urdu`}><path id="word" d={word.path} /></svg></h1>
             <p className="lead">{page.lead}</p>
             <div className="install">
               <code ref={command}>{page.command}</code>

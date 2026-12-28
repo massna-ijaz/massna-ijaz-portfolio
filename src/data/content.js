@@ -148,6 +148,14 @@ export const projects = {
   intro: 'Most of these are language model systems from my internship and coursework. The code is on GitHub.',
   list: [
     {
+      name: 'Braid',
+      text: 'My Python library that joins several neural networks into one classifier. It picks the ones that help and tells how much that really gains.',
+      tools: 'Python, NumPy, PyPI',
+      url: 'https://github.com/massna-ijaz/braid',
+      page: '/braid/',
+      flow: [['Features of each network'], ['Score each one alone'], ['Join them one by one'], ['Smallest good braid'], ['One classifier', 'Its real gain']],
+    },
+    {
       name: 'Baaz',
       text: 'My Python library that tells what place an aerial or satellite picture shows. It runs a small neural network from my own research, offline and without a GPU.',
       tools: 'Python, TensorFlow, ONNX Runtime, PyPI',
@@ -294,7 +302,7 @@ print(check(answer, passages))` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Baaz](/baaz/), which names the place in a satellite picture.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, [Baaz](/baaz/), which names the place in a satellite picture, and [Braid](/braid/), which joins several neural networks into one classifier.',
       more: 'See my research and projects',
     },
   },
@@ -376,7 +384,88 @@ with Fehrist("notes.db") as index:
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Baaz](/baaz/), which names the place in a satellite picture.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Baaz](/baaz/), which names the place in a satellite picture, and [Braid](/braid/), which joins several neural networks into one classifier.',
+      more: 'See my research and projects',
+    },
+  },
+  braid: {
+    title: 'Braid: feature fusion and ensembles in Python | Massna Ijaz',
+    description: 'Braid is a Python library by Massna Ijaz that joins several neural networks into one classifier and measures the real gain over the best single network.',
+    image: 'braid.jpg',
+    picture: 'A plait of three strands, one for each neural network, with the command pip install massnaijaz-braid',
+    aka: ['massnaijaz-braid'],
+    keywords: 'feature fusion, model ensemble, ensemble selection, transfer learning, image classification, confidence interval, McNemar test',
+    python: '3.11',
+    command: 'pip install massnaijaz-braid',
+    pypi: 'https://pypi.org/project/massnaijaz-braid/',
+    sections: [['/', 'Massna Ijaz'], ['top', 'Braid'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Gain'], ['limits', 'Limits']],
+    lead: 'A Python library that joins several neural networks into one classifier and tells you how much that really gains.',
+    now: 'It needs only NumPy and works with networks from PyTorch, TensorFlow or any other framework. The library is free under the MIT license and needs Python 3.11 or newer.',
+    // What the library really says on the first split of benchmarks/satellite.py, with Braid(1), Braid(2), Braid(3) and Braid(5).
+    braids: [
+      { id: '1', name: '1 network', networks: 1, right: 94.3, text: 'ResNet-50 was the best of twelve networks on the validation data. Alone it gets 36 of 630 test pictures wrong.' },
+      { id: '2', name: '2', networks: 2, right: 95.6, gain: 1.3, low: -0.4, high: 2.9, text: 'With EfficientNet-M, 28 pictures are wrong. The interval goes below 0, so Braid says that this can be chance.' },
+      { id: '3', name: '3', networks: 3, right: 96.8, gain: 2.5, low: 1.0, high: 4.1, text: 'With MobileNet v1 as well, 20 pictures are wrong. The whole interval is above 0, so the gain is clear.' },
+      { id: '5', name: '5', networks: 5, right: 98.1, gain: 3.8, low: 2.2, high: 5.4, text: 'Five networks together get 12 of the 630 pictures wrong, a third of the mistakes of ResNet-50 alone.' },
+    ],
+    how: {
+      title: 'How it picks the networks',
+      text: [
+        'Braid takes the features that each network calculates for your pictures and trains a ridge classifier on every network alone. The network that is right most often on the validation data comes first. Next comes the one that improves the mean of the scores most, and so on.',
+        'Then it joins the features of the first two networks, the first three and so on, and trains one classifier for each number. It keeps the **smallest braid** whose error is within 5% of the lowest one, because every network costs time when you use it. None of this needs a GPU.',
+      ],
+    },
+    code: {
+      title: 'Use it in Python',
+      text: [
+        '`fit` takes one array per network, with one row of features per picture. This example joins four public networks for the aerial pictures of UC Merced. One of them learned from photos of plants, and Braid left it out.',
+        '`compare` needs test pictures that you have not used before. If you have only the probabilities of your networks, call `fit_probabilities`. The documentation has the whole script and the file with the features.',
+      ],
+      more: 'Read the documentation',
+      blocks: [
+        { code: `from braid import Braid
+
+braid = Braid().fit(train, y_train, val, y_val)
+print(braid)` },
+        { output: `Right on the validation data:
+mobilenet_v1      95.2%
++ efficientnet_s  97.4%
++ inception_v1    97.1%
+left out: mobilenet_v2_plants` },
+        { code: 'print(braid.compare(test, y_test))' },
+        { output: `mobilenet_v1 alone: 94.4% of 630 samples are right
+Braid of 3 networks: 96.8%
+Gain: +2.4 points, 95% interval +1.0 to +3.8, McNemar p = 0.00073
+The gain is clear.` },
+      ],
+    },
+    accuracy: {
+      title: 'How much does it gain?',
+      text: [
+        'I tested Braid with twelve public networks from Google, among them ResNet-50, EfficientNet, MobileNet and Inception. On the aerial pictures of [UC Merced](https://www.tensorflow.org/datasets/catalog/uc_merced) the best network alone is right for **94.6%** and the braid for **97.5%**.',
+        'On [MLRSNet](https://github.com/cugbrs/MLRSNet), with 46 kinds of places, it is **85.2%** against **90.1%**. I chose the settings of Braid on UC Merced, so MLRSNet is the fairer test.',
+        'The braid had eight or nine of the twelve networks on average, and its gain was clear in all twenty splits. The mean of the probabilities helped much less on MLRSNet.',
+      ],
+      head: ['Right pictures', 'UC Merced', 'MLRSNet'],
+      rows: [
+        { name: 'Best network alone', scores: [94.6, 85.2] },
+        { name: 'Mean of the probabilities', scores: [96.4, 86.1] },
+        { name: 'Braid of 3 networks', scores: [96.5, 87.7], own: true },
+        { name: 'Braid', scores: [97.5, 90.1], own: true },
+        { name: 'All 12 networks joined', scores: [97.5, 90.7] },
+      ],
+      caption: 'In percent, higher is better. Each number is the mean of ten random splits into 50% training, 20% validation and 30% test pictures, from 2,100 pictures of UC Merced and 9,200 of MLRSNet. Eleven networks were trained on ImageNet and one on plants. The [script](https://github.com/massna-ijaz/braid/blob/main/benchmarks/satellite.py) is in the repository. The figure at the top shows the first split of UC Merced.',
+    },
+    limits: {
+      title: 'What it cannot tell',
+      text: [
+        'The interval covers the luck of the test pictures. If you train your networks again, the gain can be another one. The networks must not have seen the validation pictures in their own training, or Braid trusts them too much.',
+        'I have tested it only with public networks as they are, and not yet with networks that were trained further on the same pictures. Braid does classification with one label per picture and no regression. The rows of all arrays have to be in the same order.',
+      ],
+    },
+    author: {
+      title: 'Built by Massna Ijaz',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
       more: 'See my research and projects',
     },
   },
@@ -447,7 +536,7 @@ for place in look("harbor.jpg"):
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
       more: 'See my research and projects',
     },
   },
@@ -503,6 +592,10 @@ export const questions = [
   {
     question: 'What has he built as a machine learning engineer?',
     answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
+  },
+  {
+    question: 'What is Braid?',
+    answer: 'Braid is a free Python library by Massna Ijaz that joins several trained neural networks into one classifier. It picks the networks that help, fuses their features, and gives the gain over the best single network with a 95% interval and a McNemar test. It needs only NumPy and installs with "pip install massnaijaz-braid". With public networks on 9,200 satellite pictures from MLRSNet it raised the share of right answers from 85.2% to 90.1%.',
   },
   {
     question: 'What is Baaz?',
