@@ -40,7 +40,7 @@ function facts(url) {
         address: { '@type': 'PostalAddress', addressLocality: seo.town, addressRegion: seo.region, addressCountry: seo.country },
         knowsAbout: seo.topics, sameAs: [...person.links.map((l) => l.url), ...seo.profiles],
       },
-      { '@type': 'WebSite', '@id': `${url}#site`, name: NAME, inLanguage: 'en', publisher: me, ...(url && { url, alternateName: [`${NAME} portfolio`, new URL(url).host] }) },
+      { '@type': 'WebSite', '@id': `${url}#site`, name: NAME, inLanguage: 'en', publisher: me, alternateName: `${NAME} portfolio`, ...(url && { url }) },
       {
         '@type': 'ProfilePage', '@id': `${url}#page`, name: seo.title, description: seo.description, inLanguage: 'en',
         isPartOf: { '@id': `${url}#site` }, mainEntity: me, dateCreated: seo.created, dateModified: new Date().toISOString(), ...(url && { url, primaryImageOfPage: photo }),
