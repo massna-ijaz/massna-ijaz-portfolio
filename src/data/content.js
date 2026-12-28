@@ -148,6 +148,14 @@ export const projects = {
   intro: 'Most of these are language model systems from my internship and coursework. The code is on GitHub.',
   list: [
     {
+      name: 'Baaz',
+      text: 'My Python library that tells what place an aerial or satellite picture shows. It runs a small neural network from my own research, offline and without a GPU.',
+      tools: 'Python, TensorFlow, ONNX Runtime, PyPI',
+      url: 'https://github.com/massna-ijaz/baaz',
+      page: '/baaz/',
+      flow: [['Picture from above'], ['256 × 256 pixels'], ['Neural network'], ['46 scores'], ['Three best places']],
+    },
+    {
       name: 'Kasauti',
       text: 'My Python library that finds hallucinations in RAG answers without calling a language model. It checks every sentence against the retrieved passages.',
       tools: 'Python, PyPI, GitHub Actions',
@@ -208,7 +216,7 @@ export const projects = {
   ],
 };
 
-// The pages about my Python libraries. The name of each one is its address: /kasauti/ and /fehrist/.
+// The pages about my Python libraries. The name of each one is its address, such as /kasauti/.
 export const libraries = {
   kasauti: {
     title: 'Kasauti: RAG hallucination detection in Python | Massna Ijaz',
@@ -286,7 +294,7 @@ print(check(answer, passages))` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other library is [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Baaz](/baaz/), which names the place in a satellite picture.',
       more: 'See my research and projects',
     },
   },
@@ -368,7 +376,78 @@ with Fehrist("notes.db") as index:
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other library is [Kasauti](/kasauti/), which finds hallucinations in RAG answers.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Baaz](/baaz/), which names the place in a satellite picture.',
+      more: 'See my research and projects',
+    },
+  },
+  baaz: {
+    title: 'Baaz: satellite image classification in Python | Massna Ijaz',
+    description: 'Baaz is a Python library by Massna Ijaz that names the place in an aerial or satellite picture. 46 kinds of places, offline, without PyTorch or TensorFlow.',
+    image: 'baaz.jpg',
+    picture: 'The word Baaz in Urdu above four aerial pictures with the places that Baaz names, and the command pip install massnaijaz-baaz',
+    aka: ['massnaijaz-baaz', 'باز'],
+    keywords: 'satellite image classification, aerial imagery, remote sensing, scene classification, land use, deep learning, ONNX',
+    python: '3.11',
+    command: 'pip install massnaijaz-baaz',
+    pypi: 'https://pypi.org/project/massnaijaz-baaz/',
+    sections: [['/', 'Massna Ijaz'], ['top', 'Baaz'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Accuracy'], ['limits', 'Limits']],
+    lead: 'A Python library that tells what place an aerial or satellite picture shows. It knows 46 kinds of places and works offline.',
+    now: 'The name is Urdu for a falcon, which sees the ground from above. The library is free under the MIT license and needs Python 3.11 or newer.',
+    // What the library really says about each picture. Run look() again after you change one.
+    sights: [
+      { id: 'harbor', name: 'Harbor', says: 'harbor', score: 98, right: true, shows: 'Rows of boats along two docks, seen from above', text: 'Boats along the docks. The network had never seen this picture before, and it is right.' },
+      { id: 'overpass', name: 'Overpass', says: 'overpass', score: 98, right: true, shows: 'A road that crosses over a wide highway, seen from above', text: 'A road that crosses a highway. “Bridge” and “freeway” are among the 46 places too, but both stay below 1%.' },
+      { id: 'parking', name: 'Parking lot', says: 'mobile home park', score: 96, right: false, shows: 'Long rows of parked cars, seen from above', text: 'Wrong, these are parked cars. Their rows look like rows of mobile homes, and the high score gives no warning.' },
+      { id: 'coffee', name: 'Coffee cup', says: 'stadium', score: 93, right: false, shows: 'A cup of coffee on a wooden table', text: 'Baaz always picks one of its 46 places, even for a cup of coffee. Use it only for pictures taken from above.' },
+    ],
+    how: {
+      title: 'How it names a place',
+      text: [
+        'Baaz runs a small neural network that I trained for my study of [attention in small networks](https://github.com/massna-ijaz/attention-placement-remote-sensing). It is an EfficientNet with 2.2 million parameters, and it learned from 68,770 pictures of the public dataset [MLRSNet](https://github.com/cugbrs/MLRSNet).',
+        'The network is a **4.4 MB** file inside the package. It runs on the CPU with ONNX Runtime, so you need no GPU, no PyTorch and no TensorFlow. One picture takes about **10 milliseconds** on two CPU cores.',
+      ],
+    },
+    code: {
+      title: 'Use it in the terminal or in Python',
+      text: [
+        '`look` takes a file, a Pillow image or a NumPy array. It returns the three best answers, each with a score.',
+        'Baaz gives one answer for the whole picture, so cut a large picture into pieces first. The documentation has the code for that and the list of all 46 places.',
+      ],
+      more: 'Read the documentation',
+      blocks: [
+        { code: 'baaz harbor.jpg overpass.jpg' },
+        { output: `harbor.jpg: harbor 98%
+overpass.jpg: overpass 98%` },
+        { code: `from baaz import look
+
+for place in look("harbor.jpg"):
+    print(place.name, place.score)` },
+      ],
+    },
+    accuracy: {
+      title: 'How accurate is it?',
+      text: [
+        'On 1,400 aerial pictures from [UC Merced](https://www.tensorflow.org/datasets/catalog/uc_merced), a dataset that the network has never seen, the first answer is right for **84.0%**. For **95.1%** the right place is among the first three.',
+        'On the test part of its own dataset the first answer is right for 97.6%. Your pictures are new to the network, so expect something closer to the first number.',
+        'The score helps you to decide. On UC Merced, 94.4% of the answers with a score of 90% or more were right, but only 38.8% of the answers below 50%.',
+      ],
+      head: ['Test pictures', 'First answer', 'First three'],
+      rows: [
+        { name: 'UC Merced, never seen', scores: [84.0, 95.1], own: true },
+        { name: 'MLRSNet, test part', scores: [97.6, 99.7], own: true },
+      ],
+      caption: 'Share of pictures with the right answer, in percent: 1,400 pictures of UC Merced and 32,749 of MLRSNet. I left out four kinds of UC Merced, because I found the same pictures in MLRSNet. The [script](https://github.com/massna-ijaz/baaz/blob/main/benchmarks/ucmerced.py) is in the repository. The aerial pictures at the top are from UC Merced, and Rachel Michetti took the one of the coffee cup.',
+    },
+    limits: {
+      title: 'Where it fails',
+      text: [
+        'Baaz has an answer for every picture, also when none of its 46 places fits. Parking lots were the hardest kind on UC Merced: 53 of 100 were right, and 18 were taken for mobile home parks.',
+        'I also tried twelve places in Pakistan. Baaz recognized the Gaddafi Stadium, the airport and the railway station in Lahore, Nanga Parbat and the Cholistan desert. It failed on a patchwork of small fields in Punjab and on open water without a shore.',
+      ],
+    },
+    author: {
+      title: 'Built by Massna Ijaz',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
       more: 'See my research and projects',
     },
   },
@@ -424,6 +503,10 @@ export const questions = [
   {
     question: 'What has he built as a machine learning engineer?',
     answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
+  },
+  {
+    question: 'What is Baaz?',
+    answer: 'Baaz is a free Python library by Massna Ijaz that tells what place an aerial or satellite picture shows. It knows 46 kinds of places, such as harbors, stadiums and farmland. It runs a 4.4 MB neural network from his own research, offline and without PyTorch or TensorFlow. It installs with "pip install massnaijaz-baaz". On 1,400 pictures from a dataset that the network had never seen, the first answer was right for 84.0%.',
   },
   {
     question: 'What is Kasauti?',

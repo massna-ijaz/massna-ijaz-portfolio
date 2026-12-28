@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import CardIndex from './components/CardIndex.jsx';
 import Flow from './components/Flow.jsx';
+import FromAbove from './components/FromAbove.jsx';
 import Nav from './components/Nav.jsx';
 import Rich from './components/Rich.jsx';
 import Touchstone from './components/Touchstone.jsx';
@@ -8,7 +9,7 @@ import { libraries, person, projects } from './data/content.js';
 import { words } from './data/words.js';
 import { useCopy, useNight } from './hooks.js';
 
-const figures = { kasauti: Touchstone, fehrist: CardIndex };
+const figures = { kasauti: Touchstone, fehrist: CardIndex, baaz: FromAbove };
 const Text = ({ of }) => of.map((p) => <p key={p}><Rich>{p}</Rich></p>);
 
 // The page of one of my Python libraries. "id" is its name in the address.

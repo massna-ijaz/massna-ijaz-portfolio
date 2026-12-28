@@ -12,7 +12,7 @@ This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine 
 - A lens with real image filters. False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
 - Three research figures to try: sixteen networks shown as fields, sized by the features they add, squeeze-and-excitation attention in four steps, and twenty votes that decide when a cancer screening model should ask a person.
 - The publication with citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
-- On the page about Kasauti, a touchstone that tests four answers: words with a source leave gold. On the page about Fehrist, a drawer of index cards: the card that a search finds comes up. Both show what the libraries really answer.
+- On the page about Kasauti, a touchstone that tests four answers: words with a source leave gold. On the page about Fehrist, a drawer of index cards: the card that a search finds comes up. On the page about Baaz, four pictures from above with the place that it names. All three show what the libraries really answer.
 
 | Day | Night |
 | --- | --- |
@@ -46,7 +46,7 @@ The canonical address, the sitemap, `robots.txt` and the picture for shared link
 | --- | --- |
 | Any text, link, project or date, and what search engines show | `src/data/content.js` |
 | The photo | `src/assets/massna-ijaz.webp`, a cut-out with a transparent background |
-| The pictures for shared links | `public/massna-ijaz.jpg`, `public/kasauti.jpg` and `public/fehrist.jpg`, 1200 by 630 pixels |
+| The pictures for shared links | `public/massna-ijaz.jpg`, and `public/kasauti.jpg`, `public/fehrist.jpg` and `public/baaz.jpg` for the libraries, 1200 by 630 pixels |
 | The small photo in the browser tab | `public/favicon.ico`, `public/favicon-192.png` and `public/apple-touch-icon.png` |
 | The square photo for search engines | `public/massna-ijaz-photo.jpg` |
 | Colours for day and night | the top of `src/styles/base.css` |
