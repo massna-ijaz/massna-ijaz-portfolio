@@ -14,7 +14,7 @@ export default defineConfig(({ mode, isSsrBuild }) => {
     plugins: [react(), !isSsrBuild && seo({ single }), !isSsrBuild && single && viteSingleFile()],
     build: {
       outDir: single ? 'single' : 'dist', assetsInlineLimit: single ? 1e8 : 4096, chunkSizeWarningLimit: 1200,
-      ...(!single && !isSsrBuild && { rolldownOptions: { input: ['index.html', ...Object.keys(libraries).map((name) => `${name}/index.html`)] } }),
+      ...(!single && !isSsrBuild && { rolldownOptions: { input: ['index.html', ...Object.keys(libraries).map((name) => `${name}/index.html`), 'ferry/privacy/index.html'] } }),
     },
   };
 });

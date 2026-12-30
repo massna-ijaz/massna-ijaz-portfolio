@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en" data-theme="day">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C2233">
+<title>Privacy of Ferry | Massna Ijaz</title>
+<meta name="description" content="What Ferry does with your links, files and logins: they stay with you, and nothing is sent to Massna Ijaz.">
+<meta name="author" content="Massna Ijaz">
+<link rel="canonical" href="https://massnaijaz.xyz/ferry/privacy/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>
+try { if (localStorage.getItem('view') === 'night') document.documentElement.dataset.theme = 'night'; } catch (e) {}
+</script>
+<link rel="stylesheet" href="/src/styles/base.css">
+<style>
+main { max-width: 44rem; margin: 0 auto; padding: 2rem var(--pad) 5rem; }
+main h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.04; margin: 2.2rem 0 1.4rem; }
+main h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.015em; margin: 2.6rem 0 .7rem; }
+main p + p, main li + li, main ul + p { margin-top: .8rem; }
+main ul { list-style: square; padding-left: 1.2rem; }
+main li::marker { color: var(--red); }
+main code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="/ferry/">Ferry</a></p>
+  <h1>Privacy of Ferry</h1>
+  <p>Ferry is a Python library and a Chrome extension by <a href="/">Massna Ijaz</a>. It sends nothing to me: it has no server of mine, no account with me and no statistics.</p>
+
+  <h2>What Ferry works with, and where it stays</h2>
+  <ul>
+    <li><b>Links.</b> The link of a file goes from your computer to the script in your own Google account. The script keeps the list of your transfers there. When a new one begins, it deletes those that are older than a week.</li>
+    <li><b>Files.</b> A file goes from its site to Google's servers, and from there to your Google Drive or OneDrive.</li>
+    <li><b>Tokens for a site.</b> If you add a header for a private link, the script sends it only to that site and does not save it.</li>
+    <li><b>The key of your script.</b> It stays on your computer, in the folder <code>.ferry</code> or in the storage of the extension. The script itself keeps only a hash of it.</li>
+    <li><b>The login at Microsoft</b>, if you connect OneDrive. It stays on your computer or in the extension, and is sent only to Microsoft. The script at Google gets the address of one upload and never the login.</li>
+  </ul>
+
+  <h2>What Ferry may do</h2>
+  <p>In Google Drive, the script may use only the files that it created itself. In OneDrive, Ferry may use only its own folder, Apps/Ferry.</p>
+  <p>The Chrome extension sees the address, the name and the size of each download that begins, so that it can ask you where the file should go. It sends the address and the name to your script only if you choose a drive. It does not read the pages that you visit.</p>
+
+  <h2>How to remove everything</h2>
+  <ul>
+    <li>On your computer, delete the folder <code>.ferry</code> in your home folder, and remove the extension from Chrome.</li>
+    <li>At Google, delete the script project “Ferry” in <a href="https://script.google.com/home">Apps Script</a>.</li>
+    <li>At Microsoft, take the permission back in the <a href="https://account.live.com/consent/Manage">list of apps</a> of your account.</li>
+  </ul>
+  <p>The files in your drives stay there until you delete them.</p>
+
+  <h2>Questions</h2>
+  <p>Write to <a href="mailto:massnacreator1322@gmail.com">massnacreator1322@gmail.com</a>. The whole code is on <a href="https://github.com/massna-ijaz/ferry">GitHub</a>, so you can check all of this.</p>
+  <p>Last change: 30 December 2026</p>
+</main>
+</body>
+</html>

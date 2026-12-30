@@ -150,11 +150,11 @@ export const projects = {
   list: [
     {
       name: 'Ferry',
-      text: 'My Python library that sends large files from a link straight to Google Drive, without downloading them. A Chrome extension asks where each download should go.',
+      text: 'My Python library that sends large files from a link straight to Google Drive or OneDrive, without downloading them. A Chrome extension asks where each download should go.',
       tools: 'Python, Google Apps Script, Chrome extension, PyPI',
       url: 'https://github.com/massna-ijaz/ferry',
       page: '/ferry/',
-      flow: [['Link'], ['Script in your Google account'], ['Parts of 48 MB'], ['Google Drive'], ['Checksum']],
+      flow: [['Link'], ['Script in your Google account'], ['Parts of 48 MB'], ['Your drive'], ['Checksum']],
     },
     {
       name: 'Braid',
@@ -237,16 +237,16 @@ export const projects = {
 export const libraries = {
   ferry: {
     title: 'Ferry: save a URL to Google Drive in Python | Massna Ijaz',
-    description: 'Ferry is a Python library by Massna Ijaz that saves files from a URL straight to Google Drive, without downloading them to your computer.',
+    description: 'Ferry is a Python library by Massna Ijaz that saves files from a URL straight to Google Drive or OneDrive, without downloading them to your computer.',
     image: 'ferry.jpg',
     picture: 'A ferry that carries crates of 48 MB from one bank of a river to the other, with the command pip install massnaijaz-ferry',
     aka: ['massnaijaz-ferry'],
-    keywords: 'save file from URL to Google Drive, remote upload, large files, resumable upload, Hugging Face, Kaggle, Google Apps Script, Chrome extension',
+    keywords: 'save file from URL to Google Drive, OneDrive, remote upload, large files, resumable upload, Hugging Face, Kaggle, Google Apps Script, Chrome extension',
     python: '3.11',
     command: 'pip install massnaijaz-ferry',
     pypi: 'https://pypi.org/project/massnaijaz-ferry/',
     sections: [['/', 'Massna Ijaz'], ['top', 'Ferry'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Speed'], ['limits', 'Limits']],
-    lead: 'A Python library that sends a large file from a link straight to Google Drive. It never passes through your computer.',
+    lead: 'A Python library that sends a large file from a link straight to Google Drive or OneDrive. It never passes through your computer.',
     now: 'There is a Chrome extension too. When a download begins, it asks where the file should go. Both are free under the MIT license, and the library needs Python 3.11 or newer.',
     // What really happened to a file of 4,080,486,400 bytes on 30 December 2026. Measure again after you change one.
     trips: [
@@ -258,7 +258,7 @@ export const libraries = {
     how: {
       title: 'How a file crosses',
       text: [
-        'Ferry puts a small script into your own Google account. The script fetches the file from its site in parts of **48 MB** and hands each part to your drive, so there is no server of mine in between. It may use only the files that it creates itself.',
+        'Ferry puts a small script into your own Google account. The script fetches the file from its site in parts of **48 MB** and hands each part to your drive, so there is no server of mine in between. It may use only the files that it creates itself. For OneDrive it gets the address of one upload, and your login stays on your computer.',
         'Your drive says after each part how far the file has come. If something stops, the next run goes on from there. At the end Ferry compares the size, and also the **checksum** if the site or you gave one.',
       ],
     },
@@ -266,7 +266,7 @@ export const libraries = {
       title: 'Use it in the terminal, in Python or in Chrome',
       text: [
         'Paste the page of a Hugging Face model or dataset, and Ferry sends all its files or the ones that you name. The page of a Kaggle dataset works as well.',
-        'The Chrome extension asks at every download: this computer or Google Drive? The documentation shows how to connect your Google account.',
+        'The Chrome extension asks at every download: this computer, Google Drive or OneDrive? The documentation shows how to connect your accounts, and the [privacy page](/ferry/privacy/) says what stays where.',
       ],
       more: 'Read the documentation',
       blocks: [
@@ -283,7 +283,7 @@ print(file.link, file.checked)` },
       title: 'How fast is it?',
       text: [
         'I measured it on 30 December 2026 with my own Google account. Whisper large-v3, a speech model of **2.9 GB**, went from Hugging Face to my Drive in **23 minutes**, in the background.',
-        'The speed of your own connection does not matter. But Google slows a script down that has sent a lot: before the second file in the table, mine had sent almost 5 GB that day.',
+        'The speed of your own connection does not matter. But Google slows a script down that has sent a lot: before the second file in the table, mine had sent almost 5 GB that day. The file of 119 MB went to my OneDrive in 78 seconds.',
       ],
       head: ['File from Hugging Face', 'MB a second'],
       full: 5,
@@ -297,8 +297,8 @@ print(file.link, file.checked)` },
     limits: {
       title: 'What it cannot do',
       text: [
-        'The site has to send files in parts. If it cannot, Ferry moves only files of up to 48 MB. A link that opens only where you are logged in does not work either, unless the site takes a token.',
-        'Google has [limits for scripts](https://developers.google.com/apps-script/guides/services/quotas). In the background, a free account may work for 90 minutes a day, and `ferry list` says when they are used up. The script moved these files on Google\'s own servers, but the command and the Chrome extension have run so far only against a stand-in for Google. If something goes wrong, please [open an issue](https://github.com/massna-ijaz/ferry/issues).',
+        'The site has to send files in parts. If it cannot, Ferry moves only files of up to 48 MB. A link that opens only where you are logged in does not work either, unless the site takes a token. OneDrive gives no SHA-256 or MD5, so there Ferry compares only the size, and with an account of a company or a school, an administrator has to allow Ferry first.',
+        'Google has [limits for scripts](https://developers.google.com/apps-script/guides/services/quotas). In the background, a free account may work for 90 minutes a day, and `ferry list` says when they are used up. The command and the Chrome extension have run with the real Google and OneDrive on Linux. On Windows, only the automatic tests have run so far. If something goes wrong, please [open an issue](https://github.com/massna-ijaz/ferry/issues).',
       ],
     },
     author: {
@@ -676,7 +676,7 @@ export const questions = [
   },
   {
     question: 'What is Ferry?',
-    answer: 'Ferry is a free Python library by Massna Ijaz that sends large files from a link straight to Google Drive, without downloading them to your computer. A small script in your own Google account does the work, goes on after an interruption, and compares the checksum at the end. It installs with "pip install massnaijaz-ferry", and there is a Chrome extension that asks at every download where the file should go. On 30 December 2026 an image of Ubuntu of 3.8 GB arrived in his Google Drive this way, with the right SHA-256.',
+    answer: 'Ferry is a free Python library by Massna Ijaz that sends large files from a link straight to Google Drive or OneDrive, without downloading them to your computer. A small script in your own Google account does the work, goes on after an interruption, and compares the checksum at the end. It installs with "pip install massnaijaz-ferry", and there is a Chrome extension that asks at every download where the file should go. On 30 December 2026 an image of Ubuntu of 3.8 GB arrived in his Google Drive this way, with the right SHA-256.',
   },
   {
     question: 'What is Braid?',

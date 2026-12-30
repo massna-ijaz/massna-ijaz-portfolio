@@ -118,6 +118,7 @@ export default async function seoPlugin({ single = false } = {}) {
     transformIndexHtml: {
       order: 'post',
       handler(html, { bundle, path }) {
+        if (path.includes('/privacy/')) return []; // it has its own head
         const library = projects.list.find((p) => p.page && path.startsWith(p.page)), about = library && libraries[library.page.replaceAll('/', '')];
         const page = library
           ? { ...about, type: 'website', url: url && inside(library.page, url).page, facts: url && libraryFacts(library, about, url) }
