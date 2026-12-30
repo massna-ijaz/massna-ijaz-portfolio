@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0C2233">
 <title>Privacy of Ferry | Massna Ijaz</title>
-<meta name="description" content="What Ferry does with your links, files and logins: they stay with you, and nothing is sent to Massna Ijaz.">
+<meta name="description" content="What Ferry does with your links, files and logins, what it may do in Google Drive and OneDrive, and how to remove everything.">
 <meta name="author" content="Massna Ijaz">
 <link rel="canonical" href="https://massnaijaz.xyz/ferry/privacy/">
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -19,7 +19,7 @@ try { if (localStorage.getItem('view') === 'night') document.documentElement.dat
 main { max-width: 44rem; margin: 0 auto; padding: 2rem var(--pad) 5rem; }
 main h1 { font-size: clamp(2.4rem, 6vw, 3.9rem); line-height: 1.04; margin: 2.2rem 0 1.4rem; }
 main h2 { font-size: 1.6rem; line-height: 1.2; letter-spacing: -.015em; margin: 2.6rem 0 .7rem; }
-main p + p, main li + li, main ul + p { margin-top: .8rem; }
+main p + p, main p + ul, main li + li, main ul + p { margin-top: .8rem; }
 main ul { list-style: square; padding-left: 1.2rem; }
 main li::marker { color: var(--red); }
 main code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
@@ -29,26 +29,45 @@ main code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
 <main>
   <p><a href="/ferry/">Ferry</a></p>
   <h1>Privacy of Ferry</h1>
-  <p>Ferry is a Python library and a Chrome extension by <a href="/">Massna Ijaz</a>. It sends nothing to me: it has no server of mine, no account with me and no statistics.</p>
+  <p>Ferry is a Python library and a Chrome extension by <a href="/">Massna Ijaz</a>. It sends large files from a link to your Google Drive or OneDrive. It has no server of mine and no account with me, and I do not get your links, your files or your logins.</p>
+
+  <h2>Where it runs</h2>
+  <p>A small script at Google does the work, in Google Apps Script and in your own Google account. There are two ways to use it:</p>
+  <ul>
+    <li><b>The button “Connect Google”</b> in the Chrome extension uses a script that I have published. Google runs it as you, and only after you have given your permission. Google shows me how often this script runs, when and for how long, how many people use it, and whether something failed. It does not show me who they are, or which links and files they send.</li>
+    <li><b>A script of your own</b>, which the Python library uses. You paste it into your Google account yourself, and Google shows me nothing about it.</li>
+  </ul>
 
   <h2>What Ferry works with, and where it stays</h2>
   <ul>
-    <li><b>Links.</b> The link of a file goes from your computer to the script in your own Google account. The script keeps the list of your transfers there. When a new one begins, it deletes those that are older than a week.</li>
+    <li><b>Links.</b> The link of a file goes from your computer to the script. The script keeps a list of your transfers: the link, the name, the size and the checksum of each file, the addresses that it needs to go on, and the time. Google stores this list for your account, and only the script can read it when it runs as you. When a new transfer begins, the script deletes those that are older than a week.</li>
     <li><b>Files.</b> A file goes from its site to Google's servers, and from there to your Google Drive or OneDrive.</li>
-    <li><b>Tokens for a site.</b> If you add a header for a private link, the script sends it only to that site and does not save it.</li>
-    <li><b>The key of your script.</b> It stays on your computer, in the folder <code>.ferry</code> or in the storage of the extension. The script itself keeps only a hash of it.</li>
-    <li><b>The login at Microsoft</b>, if you connect OneDrive. It stays on your computer or in the extension, and is sent only to Microsoft. The script at Google gets the address of one upload and never the login.</li>
+    <li><b>The address of your Google account.</b> The extension shows it, so that you know whose Drive gets the files. It stays in the extension.</li>
+    <li><b>The login at Microsoft</b>, if you connect OneDrive. Python keeps it in the folder <code>.ferry</code> on your computer, and the extension only in the memory of Chrome. It is sent only to Microsoft. The script at Google gets the address of one upload and never the login.</li>
+    <li><b>Tokens for a site.</b> If you add a header for a private link in Python, the script sends it only to that site and does not save it.</li>
+    <li><b>The key of a script of your own.</b> It stays on your computer, in the folder <code>.ferry</code> or in the storage of the extension. The script itself keeps only a hash of it.</li>
   </ul>
 
   <h2>What Ferry may do</h2>
-  <p>In Google Drive, the script may use only the files that it created itself. In OneDrive, Ferry may use only its own folder, Apps/Ferry.</p>
-  <p>The Chrome extension sees the address, the name and the size of each download that begins, so that it can ask you where the file should go. It sends the address and the name to your script only if you choose a drive. It does not read the pages that you visit.</p>
+  <p>Google asks you for three permissions:</p>
+  <ul>
+    <li><b>See, edit, create, and delete only the specific Google Drive files you use with this app.</b> Ferry puts your files into the folder “Ferry”. It cannot see anything else in your Drive.</li>
+    <li><b>Connect to an external service.</b> The script fetches the file from its link, and hands it to OneDrive if you choose that.</li>
+    <li><b>Allow this application to run when you are not present.</b> The script goes on while your computer is off. When nothing is left to do, it stops running.</li>
+  </ul>
+  <p>In OneDrive, Ferry may use only its own folder, Apps/Ferry.</p>
+  <p>The Chrome extension sees the address, the name and the size of each download that begins, so that it can ask you where the file should go. It sends the address and the name to the script only if you choose a drive. It does not read the pages that you visit.</p>
+
+  <h2>Who gets your data</h2>
+  <p>Only the services that you use with Ferry: the site that has the file, Google, and Microsoft if you connect OneDrive. None of it comes to me, so I cannot sell it, use it for advertising or train a model with it.</p>
+  <p>Ferry's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. The extension also follows the <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">User Data Policy of the Chrome Web Store</a>, including its Limited Use requirements.</p>
 
   <h2>How to remove everything</h2>
   <ul>
-    <li>On your computer, delete the folder <code>.ferry</code> in your home folder, and remove the extension from Chrome.</li>
-    <li>At Google, delete the script project “Ferry” in <a href="https://script.google.com/home">Apps Script</a>.</li>
-    <li>At Microsoft, take the permission back in the <a href="https://account.live.com/consent/Manage">list of apps</a> of your account.</li>
+    <li>If you use “Connect Google”, press “Disconnect” in the settings of the extension. The script then stops, deletes its list and gives the permission back. You can also take the permission back in your <a href="https://myaccount.google.com/connections">Google Account</a>.</li>
+    <li>If you use a script of your own, delete the project “Ferry” in <a href="https://script.google.com/home">Apps Script</a>, and the folder <code>.ferry</code> in the home folder of your computer.</li>
+    <li>If you connected OneDrive, press “Sign out” in the settings, and take the permission back in the <a href="https://account.live.com/consent/Manage">list of apps</a> of your Microsoft account.</li>
+    <li>Then remove the extension from Chrome. Chrome deletes what it has stored.</li>
   </ul>
   <p>The files in your drives stay there until you delete them.</p>
 
