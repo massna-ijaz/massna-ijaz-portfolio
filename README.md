@@ -1,6 +1,6 @@
 # Massna Ijaz, machine learning and deep learning engineer
 
-This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is built with **React 19** and **Vite**, without a UI library. It has a home page and one page for each of his Python libraries: [Kasauti](https://massnaijaz.xyz/kasauti/) finds hallucinations in RAG answers, [Fehrist](https://massnaijaz.xyz/fehrist/) searches the text inside Notion pages, [Baaz](https://massnaijaz.xyz/baaz/) names the place in a satellite picture, and [Braid](https://massnaijaz.xyz/braid/) joins several neural networks into one classifier.
+This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine learning and deep learning engineer and final-year computer science student at the University of Gujrat, Pakistan. His research is on **computer vision** for **remote sensing** and **medical images**. The site is built with **React 19** and **Vite**, without a UI library. It has a home page and one page for each of his Python libraries: [Kasauti](https://massnaijaz.xyz/kasauti/) finds hallucinations in RAG answers, [Fehrist](https://massnaijaz.xyz/fehrist/) searches the text inside Notion pages, [Baaz](https://massnaijaz.xyz/baaz/) names the place in a satellite picture, [Braid](https://massnaijaz.xyz/braid/) joins several neural networks into one classifier, and [Ferry](https://massnaijaz.xyz/ferry/) sends large files from a link straight to Google Drive.
 
 **Live site:** https://massnaijaz.xyz
 
@@ -12,7 +12,7 @@ This is the website of [Massna Ijaz](https://github.com/massna-ijaz), a machine 
 - A lens with real image filters. False-colour infrared, Sobel edges, max pooling and a small land cover classifier read the pixels in the browser, frame by frame.
 - Three research figures to try: sixteen networks shown as fields, sized by the features they add, squeeze-and-excitation attention in four steps, and twenty votes that decide when a cancer screening model should ask a person.
 - The publication with citations in APA, IEEE and BibTeX, a diagram of how each system works, and a chart of study, research and work.
-- On the page about Kasauti, a touchstone that tests four answers: words with a source leave gold. On the page about Fehrist, a drawer of index cards: the card that a search finds comes up. On the page about Baaz, four pictures from above with the place that it names. On the page about Braid, a plait with one strand for each network and what it gains. All four show what the libraries really answer.
+- On the page about Kasauti, a touchstone that tests four answers: words with a source leave gold. On the page about Fehrist, a drawer of index cards: the card that a search finds comes up. On the page about Baaz, four pictures from above with the place that it names. On the page about Braid, a plait with one strand for each network and what it gains. On the page about Ferry, a boat that carries a file across the river, also when the laptop is off. All five show what the libraries really did.
 
 | Day | Night |
 | --- | --- |
@@ -46,7 +46,7 @@ The canonical address, the sitemap, `robots.txt` and the picture for shared link
 | --- | --- |
 | Any text, link, project or date, and what search engines show | `src/data/content.js` |
 | The photo | `src/assets/massna-ijaz.webp`, a cut-out with a transparent background |
-| The pictures for shared links | `public/massna-ijaz.jpg`, and `public/kasauti.jpg`, `public/fehrist.jpg`, `public/baaz.jpg` and `public/braid.jpg` for the libraries, 1200 by 630 pixels |
+| The pictures for shared links | `public/massna-ijaz.jpg`, and `public/kasauti.jpg`, `public/fehrist.jpg`, `public/baaz.jpg`, `public/braid.jpg` and `public/ferry.jpg` for the libraries, 1200 by 630 pixels |
 | The small photo in the browser tab | `public/favicon.ico`, `public/favicon-192.png` and `public/apple-touch-icon.png` |
 | The square photo for search engines | `public/massna-ijaz-photo.jpg` |
 | Colours for day and night | the top of `src/styles/base.css` |

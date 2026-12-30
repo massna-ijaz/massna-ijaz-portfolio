@@ -1,5 +1,6 @@
 import { useRef } from 'react';
 import CardIndex from './components/CardIndex.jsx';
+import Crossing from './components/Crossing.jsx';
 import Flow from './components/Flow.jsx';
 import FromAbove from './components/FromAbove.jsx';
 import Nav from './components/Nav.jsx';
@@ -10,7 +11,7 @@ import { libraries, person, projects } from './data/content.js';
 import { words } from './data/words.js';
 import { useCopy, useNight } from './hooks.js';
 
-const figures = { kasauti: Touchstone, fehrist: CardIndex, baaz: FromAbove, braid: Strands };
+const figures = { ferry: Crossing, kasauti: Touchstone, fehrist: CardIndex, baaz: FromAbove, braid: Strands };
 const Text = ({ of }) => of.map((p) => <p key={p}><Rich>{p}</Rich></p>);
 
 // The page of one of my Python libraries. "id" is its name in the address.
@@ -71,7 +72,7 @@ export default function LibraryPage({ id }) {
                 {accuracy.rows.map(({ name, scores, own }) => (
                   <tr key={name} data-own={own}>
                     <th scope="row">{name}</th>
-                    {scores.map((score, i) => <td key={accuracy.head[i + 1]} style={{ '--score': score }}>{score.toFixed(1)}</td>)}
+                    {scores.map((score, i) => <td key={accuracy.head[i + 1]} style={{ '--score': (100 * score) / (accuracy.full ?? 100) }}>{score.toFixed(1)}</td>)}
                   </tr>
                 ))}
               </tbody>

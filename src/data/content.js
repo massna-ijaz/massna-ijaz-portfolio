@@ -23,7 +23,7 @@ export const seo = {
   home: 'massna-ijaz-portfolio.vercel.app',
   title: 'Massna Ijaz, Machine Learning and Deep Learning Engineer',
   description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
-  bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. He wrote the open-source Python libraries Kasauti, Fehrist, Baaz and Braid. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
+  bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. He wrote the open-source Python libraries Kasauti, Fehrist, Baaz, Braid and Ferry. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
   gender: 'Male',
   jobs: ['Machine learning engineer', 'Deep learning engineer', 'Computer vision researcher'],
   university: { name: 'University of Gujrat', page: 'https://en.wikipedia.org/wiki/University_of_Gujrat' },
@@ -149,6 +149,14 @@ export const projects = {
   intro: 'Most of these are language model systems from my internship and coursework. The code is on GitHub.',
   list: [
     {
+      name: 'Ferry',
+      text: 'My Python library that sends large files from a link straight to Google Drive, without downloading them. A Chrome extension asks where each download should go.',
+      tools: 'Python, Google Apps Script, Chrome extension, PyPI',
+      url: 'https://github.com/massna-ijaz/ferry',
+      page: '/ferry/',
+      flow: [['Link'], ['Script in your Google account'], ['Parts of 48 MB'], ['Google Drive'], ['Checksum']],
+    },
+    {
       name: 'Braid',
       text: 'My Python library that joins several neural networks into one classifier. It picks the ones that help and tells how much that really gains.',
       tools: 'Python, NumPy, PyPI',
@@ -227,6 +235,78 @@ export const projects = {
 
 // The pages about my Python libraries. The name of each one is its address, such as /kasauti/.
 export const libraries = {
+  ferry: {
+    title: 'Ferry: save a URL to Google Drive in Python | Massna Ijaz',
+    description: 'Ferry is a Python library by Massna Ijaz that saves files from a URL straight to Google Drive, without downloading them to your computer.',
+    image: 'ferry.jpg',
+    picture: 'A ferry that carries crates of 48 MB from one bank of a river to the other, with the command pip install massnaijaz-ferry',
+    aka: ['massnaijaz-ferry'],
+    keywords: 'save file from URL to Google Drive, remote upload, large files, resumable upload, Hugging Face, Kaggle, Google Apps Script, Chrome extension',
+    python: '3.11',
+    command: 'pip install massnaijaz-ferry',
+    pypi: 'https://pypi.org/project/massnaijaz-ferry/',
+    sections: [['/', 'Massna Ijaz'], ['top', 'Ferry'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Speed'], ['limits', 'Limits']],
+    lead: 'A Python library that sends a large file from a link straight to Google Drive. It never passes through your computer.',
+    now: 'There is a Chrome extension too. When a download begins, it asks where the file should go. Both are free under the MIT license, and the library needs Python 3.11 or newer.',
+    // What really happened to a file of 4,080,486,400 bytes on 30 December 2026. Measure again after you change one.
+    trips: [
+      { id: 'large', name: 'Large file', big: '3.8 GB', small: 'from Ubuntu to Google Drive', more: 'in parts of up to 48 MB', text: 'An image of Ubuntu went from its server to my Drive. At the end, its SHA-256 was the one that Ubuntu gives.' },
+      { id: 'off', name: 'Laptop off', big: '0 bytes', small: 'of it came through my laptop', more: 'Google worked alone', text: 'With --background, a script in your own Google account does the work. It goes on every minute, also when your computer is off.' },
+      { id: 'stop', name: 'A pause', big: '1.8 GB', small: 'were there when Google said wait', more: 'Within a minute it went on', text: 'Google slows a script down that sends a lot. Ferry keeps what is there, waits and goes on from the last part.' },
+      { id: 'new', name: 'File changes', big: 'Stop', small: 'The site has another file now', more: 'Two halves would not fit together', text: 'When the file on the site changes on the way, Ferry stops and tells you, because half of each version would be of no use.' },
+    ],
+    how: {
+      title: 'How a file crosses',
+      text: [
+        'Ferry puts a small script into your own Google account. The script fetches the file from its site in parts of **48 MB** and hands each part to your drive, so there is no server of mine in between. It may use only the files that it creates itself.',
+        'Your drive says after each part how far the file has come. If something stops, the next run goes on from there. At the end Ferry compares the size, and also the **checksum** if the site or you gave one.',
+      ],
+    },
+    code: {
+      title: 'Use it in the terminal, in Python or in Chrome',
+      text: [
+        'Paste the page of a Hugging Face model or dataset, and Ferry sends all its files or the ones that you name. The page of a Kaggle dataset works as well.',
+        'The Chrome extension asks at every download: this computer or Google Drive? The documentation shows how to connect your Google account.',
+      ],
+      more: 'Read the documentation',
+      blocks: [
+        { code: 'ferry send https://hf.co/openai-community/gpt2 --only "*.safetensors"' },
+        { output: `https://hf.co/openai-community/gpt2: 1 file, 522.7 MB
+model.safetensors is in Google Drive, and its SHA256 is right.` },
+        { code: `from ferry import Ferry
+
+file = Ferry().send("https://example.com/large.zip")
+print(file.link, file.checked)` },
+      ],
+    },
+    accuracy: {
+      title: 'How fast is it?',
+      text: [
+        'I measured it on 30 December 2026 with my own Google account. Whisper large-v3, a speech model of **2.9 GB**, went from Hugging Face to my Drive in **23 minutes**, in the background.',
+        'The speed of your own connection does not matter. But Google slows a script down that has sent a lot: before the second file in the table, mine had sent almost 5 GB that day.',
+      ],
+      head: ['File from Hugging Face', 'MB a second'],
+      full: 5,
+      rows: [
+        { name: 'GPT-2 for TensorFlow Lite, 119 MB', scores: [4.4], own: true },
+        { name: 'GPT-2, 523 MB', scores: [3.0], own: true },
+        { name: 'Whisper large-v3, 2.9 GB', scores: [2.2], own: true },
+      ],
+      caption: 'From the start until Drive had the checked file. The last file went in the background, where Google starts the script once a minute.',
+    },
+    limits: {
+      title: 'What it cannot do',
+      text: [
+        'The site has to send files in parts. If it cannot, Ferry moves only files of up to 48 MB. A link that opens only where you are logged in does not work either, unless the site takes a token.',
+        'Google has [limits for scripts](https://developers.google.com/apps-script/guides/services/quotas). In the background, a free account may work for 90 minutes a day, and `ferry list` says when they are used up. The script moved these files on Google\'s own servers, but the command and the Chrome extension have run so far only against a stand-in for Google. If something goes wrong, please [open an issue](https://github.com/massna-ijaz/ferry/issues).',
+      ],
+    },
+    author: {
+      title: 'Built by Massna Ijaz',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I built Ferry so that a large file no longer has to pass through my laptop on its way to my drive. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      more: 'See my research and projects',
+    },
+  },
   kasauti: {
     title: 'Kasauti: RAG hallucination detection in Python | Massna Ijaz',
     description: 'Kasauti is a Python library by Massna Ijaz that marks the sentences in a RAG answer your passages do not back. No LLM, no API key, about 1 ms per answer.',
@@ -303,7 +383,7 @@ print(check(answer, passages))` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, [Baaz](/baaz/), which names the place in a satellite picture, and [Braid](/braid/), which joins several neural networks into one classifier.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
       more: 'See my research and projects',
     },
   },
@@ -385,7 +465,7 @@ with Fehrist("notes.db") as index:
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Baaz](/baaz/), which names the place in a satellite picture, and [Braid](/braid/), which joins several neural networks into one classifier.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
       more: 'See my research and projects',
     },
   },
@@ -466,7 +546,7 @@ The gain is clear.` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
       more: 'See my research and projects',
     },
   },
@@ -537,7 +617,7 @@ for place in look("harbor.jpg"):
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
       more: 'See my research and projects',
     },
   },
@@ -593,6 +673,10 @@ export const questions = [
   {
     question: 'What has he built as a machine learning engineer?',
     answer: 'Massna Ijaz has built four systems on large language models: a hybrid RAG assistant for research papers, a Graph RAG explorer, the voice assistant Jarvis, and a team of eight AI agents that writes and tests software. From June to September 2026 he was an AI engineer intern at Zylo Technologies in Lahore, where he delivered SmartDine AI.',
+  },
+  {
+    question: 'What is Ferry?',
+    answer: 'Ferry is a free Python library by Massna Ijaz that sends large files from a link straight to Google Drive, without downloading them to your computer. A small script in your own Google account does the work, goes on after an interruption, and compares the checksum at the end. It installs with "pip install massnaijaz-ferry", and there is a Chrome extension that asks at every download where the file should go. On 30 December 2026 an image of Ubuntu of 3.8 GB arrived in his Google Drive this way, with the right SHA-256.',
   },
   {
     question: 'What is Braid?',

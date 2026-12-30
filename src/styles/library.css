@@ -73,6 +73,71 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 .gauge[data-clear='true'] i { background: #ffc857; }
 .gauge span { position: absolute; left: 25%; top: -.35rem; padding-top: 1.95rem; translate: -50% 0; background: linear-gradient(#fff, #fff) no-repeat 50% 0 / 2px 1.8rem; }
 
+/* ---------- the river of Ferry ---------- */
+.crossing { --sky: #8a3322; --shore: #5a1f14; --near: #0d3c47; --far: #14505d; --crate: #ffc857; --edge: #c98c1d; display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: 27rem; overflow: hidden; color: #fff; background: var(--sky); }
+.river { position: relative; }
+.river svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.crossing svg text { font: 750 11px/1 Overpass, sans-serif; text-anchor: middle; fill: #2b0f0a; }
+.crossing .shore { fill: var(--shore); }
+.crossing .ground { fill: #41150c; }
+.crossing .far { fill: var(--far); animation: drift 7s linear infinite; }
+.crossing .near { fill: var(--near); animation: drift 4s linear infinite reverse; --drift: 60px; }
+.crossing .stack rect, .load rect { fill: var(--crate); }
+.crossing .stack path, .load path { fill: none; stroke: var(--edge); stroke-width: 2.5; }
+.crossing .hull { fill: #f6e7d2; }
+.crossing .stripe { fill: #ff7a59; }
+.crossing .window { fill: #0d3c47; }
+.crossing .mast { stroke: #f6e7d2; stroke-width: 3; }
+.crossing .flag { fill: var(--crate); }
+.crossing .post { visibility: hidden; }
+.crossing .post path { fill: #f6e7d2; }
+.crossing .post text { font-size: 19px; fill: var(--red); }
+.crossing .metal { fill: #cdb9a8; }
+.crossing .screen { fill: #1d0d09; }
+.crossing .lid { transform-origin: 78px 0; }
+.crossing .lid text { font: 500 13px/1 ui-monospace, 'Cascadia Code', Consolas, monospace; text-anchor: start; fill: #ffc857; }
+.crossing .cursor { fill: #ffc857; animation: blink 1.1s steps(1) infinite; }
+.boat { translate: 116px 0; animation: cross 9s 1s ease-in-out infinite; }
+.boat > g { animation: bob 3.2s ease-in-out infinite alternate; }
+.load { animation: unload 9s 1s infinite; }
+.stack .last { animation: arrive 9s 1s infinite backwards; }
+@keyframes drift { from { translate: calc(-1 * var(--drift, 90px)) 0; } }
+@keyframes bob { from { translate: 0 -2px; } to { translate: 0 3px; } }
+@keyframes blink { 50% { opacity: 0; } }
+@keyframes cross { 42%, 54% { translate: 250px 0; } 96%, 100% { translate: 116px 0; } }
+@keyframes unload { 45% { opacity: 1; } 49%, 97% { opacity: 0; } }
+@keyframes arrive { 0%, 46% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+.log { padding: clamp(1.3rem, 3.5vw, 2.8rem) 1.2rem 1.2rem clamp(1.2rem, 3.5vw, 3rem); line-height: 1.25; }
+.log p { max-width: 20em; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
+.log b { display: block; margin-bottom: .1em; font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
+.log p + p { margin-top: .5rem; color: #f3cdbb; }
+
+/* The laptop is off, and it is night. The boat has its light on. */
+[data-trip='off'] { --sky: #2a0f0b; --shore: #1b0906; --near: #062028; --far: #0a2d36; animation: dusk 1.1s backwards; }
+[data-trip='off'] { --crate: #b8893a; --edge: #7d5a1f; }
+[data-trip='off'] .hull { fill: #98826f; }
+[data-trip='off'] .stripe { fill: #a34a35; }
+[data-trip='off'] .window { fill: #ffe08a; filter: drop-shadow(0 0 7px #ffc857) drop-shadow(0 0 16px #ffc857); }
+[data-trip='off'] .lid { transform: scaleY(.045); transition: none; animation: shut .7s backwards var(--out); }
+[data-trip='off'] .lid > :not(.metal) { visibility: hidden; }
+@keyframes dusk { from { background-color: #8a3322; } }
+@keyframes shut { from { transform: none; } }
+/* Google asks the boat to wait, and then it goes on from where it was. */
+[data-trip='stop'] .post { visibility: visible; animation: trouble 8s .6s both; }
+[data-trip='stop'] .boat { translate: 250px 0; animation: hold 8s .6s backwards ease-in-out; }
+[data-trip='stop'] .load { animation: none; }
+[data-trip='stop'] .last { animation: none; opacity: 0; }
+@keyframes hold { 0% { translate: 116px 0; } 26%, 66% { translate: 180px 0; } }
+@keyframes trouble { 0%, 22% { opacity: 0; translate: 0 20px; } 28%, 62% { opacity: 1; translate: 0 0; } 68%, 100% { opacity: 0; translate: 0 20px; } }
+/* The file on the site is another one now, so the boat stays where it is. */
+[data-trip='new'] .boat { translate: 172px 0; animation: halt 1.6s .3s backwards var(--out); }
+[data-trip='new'] :is(.load, .last) { animation: none; }
+[data-trip='new'] .last { opacity: 0; }
+[data-trip='new'] .left { --crate: #5fb3bf; --edge: #2c7884; animation: swap .5s .9s backwards; }
+[data-trip='new'] .flag { fill: #ff7a59; }
+@keyframes halt { from { translate: 116px 0; } }
+@keyframes swap { from { opacity: 0; } }
+
 /* ---------- the code ---------- */
 .usage { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 .usage .btn { border-color: #fff; color: #fff; }
@@ -105,6 +170,7 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 
 @media (max-width: 900px) {
   .library .view { order: 0; height: auto; }
+  .crossing { min-height: clamp(27rem, 66vw, 38rem); }
   .usage, .columns, .end.alone { grid-template-columns: 1fr; }
   .end .urdu { display: none; }
 }
