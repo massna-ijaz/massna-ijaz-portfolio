@@ -258,7 +258,7 @@ export const libraries = {
     how: {
       title: 'How a file crosses',
       text: [
-        'Ferry puts a small script into your own Google account. The script fetches the file from its site in parts of **48 MB** and hands each part to your drive, so there is no server of mine in between. It may use only the files that it creates itself. For OneDrive it gets the address of one upload, and your login stays on your computer.',
+        'A small script in your own Google account does the work. It fetches the file from its site in parts of **48 MB** and hands each part to your drive, so there is no server of mine in between. It may use only the files that it creates itself. For OneDrive it gets the address of one upload, and your login stays on your computer.',
         'Your drive says after each part how far the file has come. If something stops, the next run goes on from there. At the end Ferry compares the size, and also the **checksum** if the site or you gave one.',
       ],
     },
@@ -266,7 +266,7 @@ export const libraries = {
       title: 'Use it in the terminal, in Python or in Chrome',
       text: [
         'Paste the page of a Hugging Face model or dataset, and Ferry sends all its files or the ones that you name. The page of a Kaggle dataset works as well.',
-        'The Chrome extension asks at every download: this computer, Google Drive or OneDrive? The documentation shows how to connect your accounts, and the [privacy page](/ferry/privacy/) says what stays where.',
+        'With the Chrome extension you click a download button, as always. It asks where the file should go, or sends every download to the place that you have chosen. One button connects your Google account, and there is nothing to paste. Large files for your computer can come in eight parts at once. The [privacy page](/ferry/privacy/) says what stays where.',
       ],
       more: 'Read the documentation',
       blocks: [
