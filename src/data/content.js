@@ -23,7 +23,7 @@ export const seo = {
   home: 'massna-ijaz-portfolio.vercel.app',
   title: 'Massna Ijaz, Machine Learning and Deep Learning Engineer',
   description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
-  bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. He wrote the open-source Python libraries Kasauti, Fehrist, Baaz, Braid and Ferry. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
+  bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. He wrote the Python libraries Kasauti, Fehrist, Baaz, Braid and Ferry. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
   gender: 'Male',
   jobs: ['Machine learning engineer', 'Deep learning engineer', 'Computer vision researcher'],
   university: { name: 'University of Gujrat', page: 'https://en.wikipedia.org/wiki/University_of_Gujrat' },
