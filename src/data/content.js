@@ -247,7 +247,8 @@ export const libraries = {
     pypi: 'https://pypi.org/project/massnaijaz-ferry/',
     sections: [['/', 'Massna Ijaz'], ['top', 'Ferry'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Speed'], ['limits', 'Limits']],
     lead: 'A Python library that sends a large file from a link straight to Google Drive or OneDrive. It never passes through your computer.',
-    now: 'There is a Chrome extension too. When a download begins, it asks where the file should go. Both are free under the MIT license, and the library needs Python 3.11 or newer.',
+    license: 'https://github.com/massna-ijaz/ferry/blob/main/LICENSE',
+    now: 'There is an extension for Chrome and Edge too. When a download begins, it asks where the file should go. Both are free to use, and the library needs Python 3.11 or newer.',
     // What really happened to a file of 4,080,486,400 bytes on 30 December 2026. Measure again after you change one.
     trips: [
       { id: 'large', name: 'Large file', big: '3.8 GB', small: 'from Ubuntu to Google Drive', more: 'in parts of up to 48 MB', text: 'An image of Ubuntu went from its server to my Drive. At the end, its SHA-256 was the one that Ubuntu gives.' },
@@ -266,7 +267,7 @@ export const libraries = {
       title: 'Use it in the terminal, in Python or in Chrome',
       text: [
         'Paste the page of a Hugging Face model or dataset, and Ferry sends all its files or the ones that you name. The page of a Kaggle dataset works as well.',
-        'With the Chrome extension you click a download button, as always. It asks where the file should go, or sends every download to the place that you have chosen. One button connects your Google account, and there is nothing to paste. Large files for your computer can come in eight parts at once. The [privacy page](/ferry/privacy/) says what stays where.',
+        'With the Chrome extension you click a download button, as always. It asks where the file should go, or sends every download to the place that you have chosen. You can connect Google Drive, OneDrive or both, with any account of yours, and there is nothing to paste. The browser hands the files over to your drive, or Google does that if you turn it on. Large files for your computer can come in eight parts at once. The [privacy page](/ferry/privacy/) says what stays where.',
       ],
       more: 'Read the documentation',
       blocks: [

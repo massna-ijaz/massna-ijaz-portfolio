@@ -64,7 +64,7 @@ function libraryFacts(library, about, url) {
     '@graph': [
       {
         '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: about.aka, description: about.description,
-        codeRepository: library.url, sameAs: about.pypi, programmingLanguage: 'Python', runtimePlatform: `Python ${about.python} or newer`, license: 'https://opensource.org/license/mit',
+        codeRepository: library.url, sameAs: about.pypi, programmingLanguage: 'Python', runtimePlatform: `Python ${about.python} or newer`, license: about.license ?? 'https://opensource.org/license/mit',
         keywords: about.keywords,
         author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
       },
