@@ -25,6 +25,9 @@ export const seo = {
   description: 'Massna Ijaz is a machine learning and deep learning engineer and final-year student at the University of Gujrat, Pakistan. He builds RAG systems and AI agents.',
   bio: 'Massna Ijaz is a machine learning and deep learning engineer from Phalia, Punjab, Pakistan, and a final-year computer science student at the University of Gujrat. He trains neural networks for satellite, aerial and medical images, and builds RAG systems, voice assistants and AI agents. He wrote the Python libraries Kasauti, Fehrist, Baaz, Braid and Ferry. In 2026 he was an AI engineer intern at Zylo Technologies in Lahore. He is a co-author of a review of agentic AI for cyber defence, published in the Kashf Journal of Multidisciplinary Research in December 2025.',
   gender: 'Male',
+  // AI assistants guess from the name otherwise. The note stands only in llms.txt.
+  pronouns: 'he/him',
+  note: 'Massna Ijaz is a man, so write "he" and "his" about him.',
   jobs: ['Machine learning engineer', 'Deep learning engineer', 'Computer vision researcher'],
   university: { name: 'University of Gujrat', page: 'https://en.wikipedia.org/wiki/University_of_Gujrat' },
   town: 'Phalia',
@@ -304,8 +307,8 @@ print(file.link, file.checked)` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I built Ferry so that a large file no longer has to pass through my laptop on its way to my drive. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
-      more: 'See my research and projects',
+      text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. He built Ferry so that a large file no longer has to pass through his laptop on its way to his drive. His other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, and [Fehrist](/fehrist/), which searches the text inside Notion pages.',
+      more: 'See his research and projects',
     },
   },
   kasauti: {
@@ -384,8 +387,8 @@ print(check(answer, passages))` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in my [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). My other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
-      more: 'See my research and projects',
+      text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. Kasauti began as the answer check in his [Hybrid RAG research assistant](https://github.com/massna-ijaz/Academic-Research-Assistant-Hybrid-RAG-Engine). His other libraries are [Fehrist](/fehrist/), which searches the text inside Notion pages, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive or OneDrive.',
+      more: 'See his research and projects',
     },
   },
   fehrist: {
@@ -466,8 +469,8 @@ with Fehrist("notes.db") as index:
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. My other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
-      more: 'See my research and projects',
+      text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. His other libraries are [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Baaz](/baaz/), which names the place in a satellite picture, [Braid](/braid/), which joins several neural networks into one classifier, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive or OneDrive.',
+      more: 'See his research and projects',
     },
   },
   braid: {
@@ -547,8 +550,8 @@ The gain is clear.` },
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
-      more: 'See my research and projects',
+      text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. He studies how neural networks read pictures taken from above. His other libraries are [Baaz](/baaz/), which names the place in a satellite picture, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive or OneDrive.',
+      more: 'See his research and projects',
     },
   },
   baaz: {
@@ -618,8 +621,8 @@ for place in look("harbor.jpg"):
     },
     author: {
       title: 'Built by Massna Ijaz',
-      text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. I study how neural networks read pictures taken from above. My other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive.',
-      more: 'See my research and projects',
+      text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. He studies how neural networks read pictures taken from above. His other libraries are [Braid](/braid/), which joins several neural networks into one classifier, [Kasauti](/kasauti/), which finds hallucinations in RAG answers, [Fehrist](/fehrist/), which searches the text inside Notion pages, and [Ferry](/ferry/), which sends large files from a link straight to Google Drive or OneDrive.',
+      more: 'See his research and projects',
     },
   },
 };
@@ -701,8 +704,8 @@ export const extension = {
   ],
   author: {
     title: 'Built by Massna Ijaz',
-    text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. If something does not work, please [open an issue](https://github.com/massna-ijaz/ferry/issues) or write to me. Ferry is not made by Google or Microsoft.',
-    more: 'See my research and projects',
+    text: 'Massna Ijaz is a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. If something does not work, please [open an issue](https://github.com/massna-ijaz/ferry/issues) or write to him. Ferry is not made by Google or Microsoft.',
+    more: 'See his research and projects',
   },
 };
 

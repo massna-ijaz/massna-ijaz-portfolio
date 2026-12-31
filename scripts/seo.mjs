@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { extension, hero, libraries, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
-const NAME = `${person.first} ${person.last}`, gender = `https://schema.org/${seo.gender}`;
+const NAME = `${person.first} ${person.last}`, gender = `https://schema.org/${seo.gender}`, { pronouns } = seo;
 
 // The page of a library, and the id that ties what this page and the home page say about it together.
 const inside = (address, url) => {
@@ -34,7 +34,7 @@ function facts(url) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last, gender,
+        '@type': 'Person', ...me, name: NAME, givenName: person.first, familyName: person.last, gender, pronouns,
         ...(url && { url, image: photo }), email: `mailto:${person.email}`, jobTitle: seo.jobs, description: seo.bio,
         affiliation: { '@type': 'CollegeOrUniversity', name: seo.university.name, sameAs: seo.university.page },
         address: { '@type': 'PostalAddress', addressLocality: seo.town, addressRegion: seo.region, addressCountry: seo.country },
@@ -66,7 +66,7 @@ function libraryFacts(library, about, url) {
         '@type': 'SoftwareSourceCode', ...id, name: library.name, alternateName: about.aka, description: about.description,
         codeRepository: library.url, sameAs: about.pypi, programmingLanguage: 'Python', runtimePlatform: `Python ${about.python} or newer`, license: about.license ?? 'https://opensource.org/license/mit',
         keywords: about.keywords,
-        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
+        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, pronouns, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
       },
       { '@type': 'WebPage', '@id': `${page}#page`, url: page, name: about.title, description: about.description, inLanguage: 'en', isPartOf: site, mainEntity: { '@id': id['@id'] }, breadcrumb: { '@id': `${page}#path` } },
       { '@type': 'WebSite', ...site, name: NAME, url },
@@ -87,7 +87,7 @@ function extensionFacts(url) {
         '@type': 'SoftwareApplication', ...app, name: 'Ferry', alternateName: 'Ferry: downloads straight to your drive', description: extension.description, url: page,
         applicationCategory: 'BrowserApplication', operatingSystem: 'Google Chrome, Microsoft Edge', softwareRequirements: 'Google Chrome or Microsoft Edge, version 120 or newer', softwareVersion: extension.version,
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, license: libraries.ferry.license, image: `${url}${extension.image}`,
-        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
+        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, pronouns, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
       },
       { '@type': 'HowTo', '@id': `${page}#how`, name: how.title, step: how.steps.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })) },
       {
@@ -106,6 +106,8 @@ function summary(url) {
   return `# ${NAME}
 
 > ${seo.description}
+
+${seo.note}
 
 ${plain(hero.lead)} ${plain(hero.now)}
 
