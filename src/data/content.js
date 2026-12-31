@@ -40,6 +40,8 @@ export const seo = {
   picture: 'Massna Ijaz in front of a drawn aerial landscape, with a square lens that shows part of it in infrared',
   // The code Google Search Console gives you under "HTML tag", for example: google: 'AbC123...'
   google: null,
+  // The code Bing Webmaster Tools gives you under "HTML Meta Tag". It must stay, or the site is no longer verified.
+  bing: 'A9B9AEA9B048EB1BAFDA56B47B70B261',
 };
 
 export const hero = {

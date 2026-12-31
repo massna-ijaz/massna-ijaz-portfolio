@@ -156,6 +156,7 @@ export default async function seoPlugin({ single = false } = {}) {
           meta('author', NAME),
           meta('robots', 'index, follow, max-image-preview:large'),
           ...(seo.google ? [meta('google-site-verification', seo.google)] : []),
+          ...(seo.bing ? [meta('msvalidate.01', seo.bing)] : []),
           ...(font ? [link({ rel: 'preload', href: `/${font}`, as: 'font', type: 'font/woff2', crossorigin: '' })] : []),
           ...(single
             ? [link({ rel: 'icon', href: `data:image/x-icon;base64,${readFileSync(new URL('../public/favicon.ico', import.meta.url), 'base64')}` })]
