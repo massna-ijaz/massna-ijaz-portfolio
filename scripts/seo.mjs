@@ -1,6 +1,6 @@
 // Gives search engines and link previews what they need, from the same text as the page.
 import { readFileSync } from 'node:fs';
-import { hero, libraries, person, projects, publication, questions, research, seo } from '../src/data/content.js';
+import { extension, hero, libraries, person, projects, publication, questions, research, seo } from '../src/data/content.js';
 
 const NAME = `${person.first} ${person.last}`, gender = `https://schema.org/${seo.gender}`;
 
@@ -75,9 +75,33 @@ function libraryFacts(library, about, url) {
   };
 }
 
+const EXTENSION = 'ferry/extension/', plain = (text) => text.replaceAll('**', '').replace(/\[(.+?)\]\(.+?\)/g, '$1');
+
+// schema.org data for the page of the browser extension: what it is, how to use it, and the questions with their answers.
+function extensionFacts(url) {
+  const page = `${url}${EXTENSION}`, site = { '@id': `${url}#site` }, app = { '@id': `${page}#app` }, { how, questions: asked } = extension;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'SoftwareApplication', ...app, name: 'Ferry', alternateName: 'Ferry: downloads straight to your drive', description: extension.description, url: page,
+        applicationCategory: 'BrowserApplication', operatingSystem: 'Google Chrome, Microsoft Edge', softwareRequirements: 'Google Chrome or Microsoft Edge, version 120 or newer', softwareVersion: extension.version,
+        isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, license: libraries.ferry.license, image: `${url}${extension.image}`,
+        author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },
+      },
+      { '@type': 'HowTo', '@id': `${page}#how`, name: how.title, step: how.steps.map(([name, text], i) => ({ '@type': 'HowToStep', position: i + 1, name, text })) },
+      {
+        '@type': 'FAQPage', '@id': `${page}#page`, url: page, name: extension.title, description: extension.description, inLanguage: 'en', isPartOf: site, about: app, breadcrumb: { '@id': `${page}#path` },
+        mainEntity: asked.map(({ question, answer }) => ({ '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: plain(answer) } })),
+      },
+      { '@type': 'WebSite', ...site, name: NAME, url },
+      { '@type': 'BreadcrumbList', '@id': `${page}#path`, itemListElement: [['', NAME], ['ferry/', 'Ferry'], [EXTENSION, 'Extension for Chrome and Edge']].map(([path, name], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${url}${path}` })) },
+    ],
+  };
+}
+
 // A plain summary for AI assistants, from the same text as the page.
 function summary(url) {
-  const plain = (text) => text.replaceAll('**', '');
   const studies = Object.values(research).filter((r) => r.status);
   return `# ${NAME}
 
@@ -120,7 +144,7 @@ export default async function seoPlugin({ single = false } = {}) {
       handler(html, { bundle, path }) {
         if (path.includes('/privacy/')) return []; // it has its own head
         const library = projects.list.find((p) => p.page && path.startsWith(p.page)), about = library && libraries[library.page.replaceAll('/', '')];
-        const page = library
+        const page = path.startsWith(`/${EXTENSION}`) ? { ...extension, type: 'website', url: `${url}${EXTENSION}`, facts: url && extensionFacts(url) } : library
           ? { ...about, type: 'website', url: url && inside(library.page, url).page, facts: url && libraryFacts(library, about, url) }
           : { ...seo, type: 'profile', url, image: 'massna-ijaz.jpg', facts: facts(url) };
         const font = !single && Object.keys(bundle ?? {}).find((f) => f.endsWith('.woff2'));
@@ -161,7 +185,7 @@ export default async function seoPlugin({ single = false } = {}) {
       file('robots.txt', `User-agent: *\nAllow: /\n${url ? `\nSitemap: ${url}sitemap.xml\n` : ''}`);
       if (url) file('llms.txt', summary(url));
       const today = new Date().toISOString().slice(0, 10), entry = (page) => `  <url><loc>${page}</loc><lastmod>${today}</lastmod></url>\n`;
-      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url, ...projects.list.filter((p) => p.page).map((p) => inside(p.page, url).page)].map(entry).join('')}</urlset>\n`);
+      if (url) file('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[url, ...projects.list.filter((p) => p.page).map((p) => inside(p.page, url).page), `${url}${EXTENSION}`, `${url}ferry/privacy/`].map(entry).join('')}</urlset>\n`);
     },
   };
 }

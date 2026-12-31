@@ -150,8 +150,8 @@ export const projects = {
   list: [
     {
       name: 'Ferry',
-      text: 'My Python library that sends large files from a link straight to Google Drive or OneDrive, without downloading them. A Chrome extension asks where each download should go.',
-      tools: 'Python, Google Apps Script, Chrome extension, PyPI',
+      text: 'My Python library that sends large files from a link straight to Google Drive or OneDrive, without downloading them. An extension for Chrome and Edge asks where each download should go.',
+      tools: 'Python, Google Apps Script, browser extension, PyPI',
       url: 'https://github.com/massna-ijaz/ferry',
       page: '/ferry/',
       flow: [['Link'], ['Script in your Google account'], ['Parts of 48 MB'], ['Your drive'], ['Checksum']],
@@ -248,7 +248,7 @@ export const libraries = {
     sections: [['/', 'Massna Ijaz'], ['top', 'Ferry'], ['how', 'How it works'], ['code', 'How to use it'], ['accuracy', 'Speed'], ['limits', 'Limits']],
     lead: 'A Python library that sends a large file from a link straight to Google Drive or OneDrive. It never passes through your computer.',
     license: 'https://github.com/massna-ijaz/ferry/blob/main/LICENSE',
-    now: 'There is an extension for Chrome and Edge too. When a download begins, it asks where the file should go. Both are free to use, and the library needs Python 3.11 or newer.',
+    now: 'There is an [extension for Chrome and Edge](/ferry/extension/) too. When a download begins, it asks where the file should go. Both are free to use, and the library needs Python 3.11 or newer.',
     // What really happened to a file of 4,080,486,400 bytes on 30 December 2026. Measure again after you change one.
     trips: [
       { id: 'large', name: 'Large file', big: '3.8 GB', small: 'from Ubuntu to Google Drive', more: 'in parts of up to 48 MB', text: 'An image of Ubuntu went from its server to my Drive. At the end, its SHA-256 was the one that Ubuntu gives.' },
@@ -264,10 +264,10 @@ export const libraries = {
       ],
     },
     code: {
-      title: 'Use it in the terminal, in Python or in Chrome',
+      title: 'Use it in the terminal, in Python or in your browser',
       text: [
         'Paste the page of a Hugging Face model or dataset, and Ferry sends all its files or the ones that you name. The page of a Kaggle dataset works as well.',
-        'With the Chrome extension you click a download button, as always. It asks where the file should go, or sends every download to the place that you have chosen. You can connect Google Drive, OneDrive or both, with any account of yours, and there is nothing to paste. The browser hands the files over to your drive, or Google does that if you turn it on. Large files for your computer can come in eight parts at once. The [privacy page](/ferry/privacy/) says what stays where.',
+        'With the [extension for Chrome and Edge](/ferry/extension/) you click a download button, as always. It asks where the file should go, or sends every download to the place that you have chosen. You can connect Google Drive, OneDrive or both, with any account of yours, and there is nothing to paste. The browser hands the files over to your drive, or Google does that if you turn it on. Large files for your computer can come in eight parts at once. The [privacy page](/ferry/privacy/) says what stays where.',
       ],
       more: 'Read the documentation',
       blocks: [
@@ -299,7 +299,7 @@ print(file.link, file.checked)` },
       title: 'What it cannot do',
       text: [
         'The site has to send files in parts. If it cannot, Ferry moves only files of up to 48 MB. A link that opens only where you are logged in does not work either, unless the site takes a token. OneDrive gives no SHA-256 or MD5, so there Ferry compares only the size, and with an account of a company or a school, an administrator has to allow Ferry first.',
-        'Google has [limits for scripts](https://developers.google.com/apps-script/guides/services/quotas). In the background, a free account may work for 90 minutes a day, and `ferry list` says when they are used up. The command and the Chrome extension have run with the real Google and OneDrive on Linux. On Windows, only the automatic tests have run so far. If something goes wrong, please [open an issue](https://github.com/massna-ijaz/ferry/issues).',
+        'Google has [limits for scripts](https://developers.google.com/apps-script/guides/services/quotas). In the background, a free account may work for 90 minutes a day, and `ferry list` says when they are used up. The command has run with the real Google and OneDrive on Linux, and on Windows only in the automatic tests. If something goes wrong, please [open an issue](https://github.com/massna-ijaz/ferry/issues).',
       ],
     },
     author: {
@@ -665,6 +665,47 @@ export const contact = {
   note: 'The land on this page is drawn by code. The lens filters are real and run in your browser.',
 };
 
+// The page of the browser extension of Ferry, /ferry/extension/. Search engines get the steps and the questions from here too.
+export const extension = {
+  title: 'Save downloads to Google Drive or OneDrive | Ferry extension',
+  description: 'Ferry is a free extension for Chrome and Edge. When a download begins, it asks where the file should go: this computer, Google Drive or OneDrive.',
+  image: 'ferry-extension.jpg',
+  picture: 'The window of Ferry, which asks where a download should go: this computer, Google Drive or OneDrive',
+  version: '0.4.1',
+  sections: [['/', 'Massna Ijaz'], ['/ferry/', 'Ferry'], ['top', 'Extension'], ['how', 'How it works'], ['questions', 'Questions']],
+  headline: 'Save downloads straight to Google Drive or OneDrive',
+  lead: 'Ferry is a free extension for Chrome and Microsoft Edge. When a download begins, it asks where the file should go: this computer, Google Drive or OneDrive.',
+  buttons: [['Install it by hand', 'https://github.com/massna-ijaz/ferry#send-downloads-from-chrome-to-google-drive-or-onedrive'], ['Privacy', '/ferry/privacy/']],
+  now: 'The Chrome Web Store and Microsoft Edge Add-ons are checking Ferry now. Until they are done, you can install it by hand in three steps.',
+  how: {
+    title: 'How do I save a download to Google Drive or OneDrive?',
+    steps: [
+      ['Add Ferry to your browser.', 'Its settings open by themselves.'],
+      ['Connect a drive.', 'Press “Connect Google” or “Connect Microsoft” and choose any account of yours. One drive is enough.'],
+      ['Click a download button.', 'Use the button of the site, as always. Ferry pauses the download and asks where it should go.'],
+      ['Choose the drive.', 'Leave the browser open until the file is there.'],
+    ],
+    after: 'The file goes to the folder “Ferry” in Google Drive, or to “Apps/Ferry” in OneDrive, and not to your folder for downloads. If all files should go to one place, choose it once, and Ferry does not ask any more.',
+    caption: 'Behind the icon of Ferry you see how far your files are. You can also paste a link there and send it to a drive.',
+  },
+  questions: [
+    { question: 'Is Ferry free?', answer: 'Yes. It costs nothing, and you need no account with me.' },
+    { question: 'Which Google or Microsoft account can I use?', answer: 'Any of yours, also another one than in your browser. Google Drive and OneDrive each have an account of their own. For the account of a company or a school, an administrator may have to allow Ferry first.' },
+    { question: 'Does the file go through my computer?', answer: 'Yes, through your browser, so it uses your internet connection twice: on its way to the computer and on its way to the drive. If you turn on “Let Google do the work” in the settings, Google fetches the file itself, and you can even turn the computer off. Google has not verified this part yet, so it shows a warning, and only 100 people can turn it on.' },
+    { question: 'What happens if I close the browser in the middle?', answer: 'Nothing is lost. When you open it again, Ferry goes on from the last part that your drive has.' },
+    { question: 'Can Ferry see my other files?', answer: 'No. In Google Drive it may use only the files that it puts there itself, and in OneDrive only its own folder. I get neither your files nor your links. The [privacy page](/ferry/privacy/) says what stays where.' },
+    { question: 'How is it different from Google\'s extension “Save to Google Drive”?', answer: 'With [Google\'s extension](https://support.google.com/drive/answer/2375013) you click a link or a picture with the right mouse button and save it to your Drive. Ferry notices the download itself, so you use the button of the site. It knows OneDrive too.' },
+    { question: 'Can it make downloads to my computer faster?', answer: 'Sometimes. If you turn on “Faster downloads to this computer”, Ferry fetches files of 10 MB and more in eight parts at once. From a test site that gives each connection 2 MB a second, a file of 40 MB came in 2.9 seconds instead of 20. Your internet connection itself does not get faster.' },
+    { question: 'Which browser does it need?', answer: 'Google Chrome or Microsoft Edge, version 120 or newer.' },
+    { question: 'Can I send files from Python too?', answer: 'Yes, with the [Python library](/ferry/) of the same name. There Google fetches the files, also while your computer is off.' },
+  ],
+  author: {
+    title: 'Built by Massna Ijaz',
+    text: 'I am a machine learning and deep learning engineer and a final-year computer science student at the University of Gujrat, Pakistan. If something does not work, please [open an issue](https://github.com/massna-ijaz/ferry/issues) or write to me. Ferry is not made by Google or Microsoft.',
+    more: 'See my research and projects',
+  },
+};
+
 // Short answers about me for llms.txt, the summary that AI assistants read. They are not shown on the page.
 export const questions = [
   {
@@ -677,7 +718,11 @@ export const questions = [
   },
   {
     question: 'What is Ferry?',
-    answer: 'Ferry is a free Python library by Massna Ijaz that sends large files from a link straight to Google Drive or OneDrive, without downloading them to your computer. A small script in your own Google account does the work, goes on after an interruption, and compares the checksum at the end. It installs with "pip install massnaijaz-ferry", and there is a Chrome extension that asks at every download where the file should go. On 30 December 2026 an image of Ubuntu of 3.8 GB arrived in his Google Drive this way, with the right SHA-256.',
+    answer: 'Ferry is a free Python library by Massna Ijaz that sends large files from a link straight to Google Drive or OneDrive, without downloading them to your computer. A small script in your own Google account does the work, goes on after an interruption, and compares the checksum at the end. It installs with "pip install massnaijaz-ferry", and there is an extension for Chrome and Edge that asks at every download where the file should go. On 30 December 2026 an image of Ubuntu of 3.8 GB arrived in his Google Drive this way, with the right SHA-256.',
+  },
+  {
+    question: 'How can I save a download straight to Google Drive or OneDrive?',
+    answer: 'With the browser extension of Ferry, a free extension for Chrome and Microsoft Edge by Massna Ijaz. Click the download button of a site, as always, and Ferry asks where the file should go: this computer, Google Drive or OneDrive. It works with any Google or Microsoft account, also another one than in your browser, and it may use only the files that it puts there itself. More about it: https://massnaijaz.xyz/ferry/extension/',
   },
   {
     question: 'What is Braid?',

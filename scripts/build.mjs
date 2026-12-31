@@ -7,7 +7,7 @@ import { libraries } from '../src/data/content.js';
 
 const single = process.argv.includes('--single'), mode = single ? 'single' : 'production';
 const root = fileURLToPath(new URL('..', import.meta.url)), temp = `${root}node_modules/.prerender`;
-const pages = single ? { '': 'single/index.html' } : { '': 'dist/index.html', ...Object.fromEntries(Object.keys(libraries).map((name) => [name, `dist/${name}/index.html`])) };
+const pages = single ? { '': 'single/index.html' } : { '': 'dist/index.html', ...Object.fromEntries([...Object.keys(libraries), 'ferry/extension'].map((name) => [name, `dist/${name}/index.html`])) };
 
 // The page of a library loads all styles, and there the last animation of a name wins, also for the boxes that meant the first one.
 const styles = await Promise.all((await readdir(`${root}src/styles`)).map((file) => readFile(`${root}src/styles/${file}`, 'utf8')));

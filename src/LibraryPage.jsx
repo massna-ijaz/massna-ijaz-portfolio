@@ -1,4 +1,5 @@
 import { useRef } from 'react';
+import Author from './components/Author.jsx';
 import CardIndex from './components/CardIndex.jsx';
 import Crossing from './components/Crossing.jsx';
 import Flow from './components/Flow.jsx';
@@ -7,7 +8,7 @@ import Nav from './components/Nav.jsx';
 import Rich from './components/Rich.jsx';
 import Strands from './components/Strands.jsx';
 import Touchstone from './components/Touchstone.jsx';
-import { libraries, person, projects } from './data/content.js';
+import { libraries, projects } from './data/content.js';
 import { words } from './data/words.js';
 import { useCopy, useNight } from './hooks.js';
 
@@ -36,7 +37,7 @@ export default function LibraryPage({ id }) {
               <a className="btn" href={page.pypi}>See it on PyPI</a>
               <a className="btn" href={library.url}>View code</a>
             </div>
-            <p className="now">{page.now}</p>
+            <p className="now"><Rich>{page.now}</Rich></p>
           </div>
           <Figure />
         </section>
@@ -86,15 +87,7 @@ export default function LibraryPage({ id }) {
           <div className="columns"><Text of={limits.text} /></div>
         </section>
 
-        <section className="end alone">
-          <div className="write">
-            <h2>{author.title}</h2>
-            <p><Rich>{author.text}</Rich></p>
-            <a className="btn" href="/">{author.more}</a>
-            <ul>{person.links.map((l) => <li key={l.name}><a href={l.url} rel="me">{l.name}</a></li>)}</ul>
-          </div>
-          <svg className="urdu" viewBox={word.box} aria-hidden="true"><use href="#word" /></svg>
-        </section>
+        <Author of={author} box={word.box}><use href="#word" /></Author>
       </main>
     </>
   );
