@@ -84,7 +84,7 @@ function extensionFacts(url) {
     '@context': 'https://schema.org',
     '@graph': [
       {
-        '@type': 'SoftwareApplication', ...app, name: 'Ferry', alternateName: 'Ferry: downloads straight to your drive', description: extension.description, url: page,
+        '@type': 'SoftwareApplication', ...app, name: 'Ferry', alternateName: 'Ferry: downloads straight to your drive', description: extension.description, url: page, installUrl: extension.store,
         applicationCategory: 'BrowserApplication', operatingSystem: 'Google Chrome, Microsoft Edge', softwareRequirements: 'Google Chrome or Microsoft Edge, version 120 or newer', softwareVersion: extension.version,
         isAccessibleForFree: true, offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }, license: libraries.ferry.license, image: `${url}${extension.image}`,
         author: { '@type': 'Person', '@id': `${url}#massna-ijaz`, name: NAME, gender, pronouns, url, jobTitle: seo.jobs, sameAs: [...person.links.map((l) => l.url), ...seo.profiles] },

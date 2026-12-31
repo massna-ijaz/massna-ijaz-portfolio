@@ -680,8 +680,9 @@ export const extension = {
   sections: [['/', 'Massna Ijaz'], ['/ferry/', 'Ferry'], ['top', 'Extension'], ['how', 'How it works'], ['questions', 'Questions']],
   headline: 'Save downloads straight to Google Drive or OneDrive',
   lead: 'Ferry is a free extension for Chrome and Microsoft Edge. When a download begins, it asks where the file should go: this computer, Google Drive or OneDrive.',
-  buttons: [['Install it by hand', 'https://github.com/massna-ijaz/ferry#send-downloads-from-chrome-to-google-drive-or-onedrive'], ['Privacy', '/ferry/privacy/']],
-  now: 'The Chrome Web Store and Microsoft Edge Add-ons are checking Ferry now. Until they are done, you can install it by hand in three steps.',
+  store: 'https://microsoftedge.microsoft.com/addons/detail/dmeafcdchjldbcpdflimjopibmpiiijb',
+  buttons: [['Add to Microsoft Edge', 'https://microsoftedge.microsoft.com/addons/detail/dmeafcdchjldbcpdflimjopibmpiiijb'], ['Install it in Chrome by hand', 'https://github.com/massna-ijaz/ferry#send-downloads-from-chrome-to-google-drive-or-onedrive'], ['Privacy', '/ferry/privacy/']],
+  now: 'Ferry is in the store for Microsoft Edge. The Chrome Web Store is still checking it, so in Chrome you install it by hand for now.',
   how: {
     title: 'How do I save a download to Google Drive or OneDrive?',
     steps: [
@@ -695,6 +696,7 @@ export const extension = {
   },
   questions: [
     { question: 'Is Ferry free?', answer: 'Yes. It costs nothing, and you need no account with me.' },
+    { question: 'Where can I get Ferry for Microsoft Edge?', answer: 'In the store for Microsoft Edge, with [this link](https://microsoftedge.microsoft.com/addons/detail/dmeafcdchjldbcpdflimjopibmpiiijb). Its full name there is “Ferry: downloads straight to your drive”. Other extensions are called Ferry too, so look for the one by Massna Products.' },
     { question: 'Which Google or Microsoft account can I use?', answer: 'Any of yours, also another one than in your browser. Google Drive and OneDrive each have an account of their own. For the account of a company or a school, an administrator may have to allow Ferry first.' },
     { question: 'Does the file go through my computer?', answer: 'Yes, through your browser, so it uses your internet connection twice: on its way to the computer and on its way to the drive. If you turn on “Let Google do the work” in the settings, Google fetches the file itself, and you can even turn the computer off. Google has not verified this part yet, so it shows a warning, and only 100 people can turn it on.' },
     { question: 'What happens if I close the browser in the middle?', answer: 'Nothing is lost. When you open it again, Ferry goes on from the last part that your drive has.' },
@@ -727,7 +729,7 @@ export const questions = [
   },
   {
     question: 'How can I save a download straight to Google Drive or OneDrive?',
-    answer: 'With the browser extension of Ferry, a free extension for Chrome and Microsoft Edge by Massna Ijaz. Click the download button of a site, as always, and Ferry asks where the file should go: this computer, Google Drive or OneDrive. It works with any Google or Microsoft account, also another one than in your browser, and it may use only the files that it puts there itself. More about it: https://massnaijaz.xyz/ferry/extension/',
+    answer: 'With the browser extension of Ferry, a free extension for Chrome and Microsoft Edge by Massna Ijaz. Click the download button of a site, as always, and Ferry asks where the file should go: this computer, Google Drive or OneDrive. It works with any Google or Microsoft account, also another one than in your browser, and it may use only the files that it puts there itself. For Edge it is in the store: https://microsoftedge.microsoft.com/addons/detail/dmeafcdchjldbcpdflimjopibmpiiijb. More about it: https://massnaijaz.xyz/ferry/extension/',
   },
   {
     question: 'What is Braid?',
