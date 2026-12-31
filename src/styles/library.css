@@ -100,13 +100,13 @@ code { font: 600 .92em/1.4 ui-monospace, 'Cascadia Code', Consolas, Menlo, monos
 .boat { translate: 116px 0; animation: cross 9s 1s ease-in-out infinite; }
 .boat > g { animation: bob 3.2s ease-in-out infinite alternate; }
 .load { animation: unload 9s 1s infinite; }
-.stack .last { animation: arrive 9s 1s infinite backwards; }
+.stack .last { animation: land 9s 1s infinite backwards; }
 @keyframes drift { from { translate: calc(-1 * var(--drift, 90px)) 0; } }
 @keyframes bob { from { translate: 0 -2px; } to { translate: 0 3px; } }
 @keyframes blink { 50% { opacity: 0; } }
 @keyframes cross { 42%, 54% { translate: 250px 0; } 96%, 100% { translate: 116px 0; } }
 @keyframes unload { 45% { opacity: 1; } 49%, 97% { opacity: 0; } }
-@keyframes arrive { 0%, 46% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes land { 0%, 46% { opacity: 0; } 50%, 97% { opacity: 1; } 100% { opacity: 0; } }
 .log { padding: clamp(1.3rem, 3.5vw, 2.8rem) 1.2rem 1.2rem clamp(1.2rem, 3.5vw, 3rem); line-height: 1.25; }
 .log p { max-width: 20em; font-size: clamp(1.1rem, 1.7vw, 1.4rem); }
 .log b { display: block; margin-bottom: .1em; font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1; letter-spacing: -.03em; white-space: nowrap; }
