@@ -29,36 +29,40 @@ main code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
 <main>
   <p><a href="/ferry/">Ferry</a></p>
   <h1>Privacy of Ferry</h1>
-  <p>Ferry is a Python library and a browser extension by <a href="/">Massna Ijaz</a>. It sends large files from a link to your Google Drive or OneDrive. It has no server of mine and no account with me, and I do not get your links, your files or your logins.</p>
+  <p>Ferry is a Python library and a browser extension by <a href="/">Massna Ijaz</a>. It sends files from a link to your Google Drive or OneDrive. It has no server of mine and no account with me, and I do not get your links, your files or your logins.</p>
 
   <h2>Where it runs</h2>
-  <p>A small script at Google does the work, in Google Apps Script and in your own Google account. There are two ways to use it:</p>
+  <p>The extension runs in your browser. When you send a download to a drive, your browser fetches the file and hands it over to Google Drive or OneDrive.</p>
+  <p>Google can do this work instead, with a small script in Google Apps Script and in your own Google account. There are two ways to use it:</p>
   <ul>
-    <li><b>The button “Connect Google”</b> in the extension uses a script that I have published. Google runs it as you, and only after you have given your permission. Google shows me how often this script runs, when and for how long, how many people use it, and whether something failed. It does not show me who they are, or which links and files they send.</li>
+    <li><b>“Let Google do the work”</b> in the settings of the extension uses a script that I have published. Google runs it as you, and only after you have turned it on and given your permission. Google shows me how often this script runs, when and for how long, how many people use it, and whether something failed. It does not show me who they are, or which links and files they send.</li>
     <li><b>A script of your own</b>, which the Python library uses. You paste it into your Google account yourself, and Google shows me nothing about it.</li>
   </ul>
 
   <h2>What Ferry works with, and where it stays</h2>
   <ul>
-    <li><b>Links.</b> The link of a file goes from your computer to the script. The script keeps a list of your transfers: the link, the name, the size and the checksum of each file, the addresses that it needs to go on, and the time. Google stores this list for your account, and only the script can read it when it runs as you. The extension shows you this list and keeps a copy in the memory of the browser until you close it. When a new transfer begins, the script deletes those that are older than a week.</li>
-    <li><b>Files.</b> A file goes from its site to Google's servers, and from there to your Google Drive or OneDrive.</li>
-    <li><b>The address of your Google account.</b> The extension shows it, so that you know whose Drive gets the files. It stays in the extension.</li>
-    <li><b>The login at Microsoft</b>, if you connect OneDrive. Python keeps it in the folder <code>.ferry</code> on your computer, and the extension only in the memory of the browser. It is sent only to Microsoft. The script at Google gets the address of one upload and never the login.</li>
+    <li><b>Files.</b> Your browser fetches a file from its site, keeps it in the storage of the extension until your drive has it, and then deletes it there. If Google does the work, the file goes from its site to Google's servers, and from there to your drive.</li>
+    <li><b>Links.</b> The extension keeps the link of a file until it has arrived. Then it keeps the name, the size and the link in your drive, for the newest 20 files, so that it can show you a list. If Google does the work, the link goes from your computer to the script. The script keeps a list of your transfers: the link, the name, the size and the checksum of each file, the addresses that it needs to go on, and the time. Google stores this list for your account, and only the script can read it when it runs as you. The extension shows you this list and keeps a copy in the memory of the browser until you close it. When a new transfer begins, the script deletes those that are older than a week.</li>
+    <li><b>The names of your accounts.</b> The extension shows the addresses of your accounts at Google and Microsoft, so that you know whose drive gets the files. They stay in the extension, and Google and Microsoft each get their own one back when Ferry asks for a new login.</li>
+    <li><b>The logins at Google and Microsoft.</b> The extension has them only in the memory of the browser. It sends the one at Google only to Google, and the one at Microsoft only to Microsoft. After you have signed in at Google, your browser opens a page of this website for a moment, and that page hands the login over to the extension. The login is behind the # of the address, and browsers do not send that part to any server. Python keeps the login at Microsoft in the folder <code>.ferry</code> on your computer. The script at Google gets the address of one upload and never the login at Microsoft.</li>
     <li><b>Tokens for a site.</b> If you add a header for a private link in Python, the script sends it only to that site and does not save it.</li>
     <li><b>The key of a script of your own.</b> It stays on your computer, in the folder <code>.ferry</code> or in the storage of the extension. The script itself keeps only a hash of it.</li>
   </ul>
 
   <h2>What Ferry may do</h2>
-  <p>Google asks you for three permissions:</p>
+  <p>When you connect Google Drive, Google asks you for one permission:</p>
   <ul>
-    <li><b>See, edit, create, and delete only the specific Google Drive files you use with this app.</b> Ferry puts your files into the folder “Ferry”. It cannot see anything else in your Drive.</li>
+    <li><b>See, edit, create, and delete only the specific Google Drive files you use with this app.</b> Ferry puts your files into the folder “Ferry”. It cannot see anything else in your Drive. It also learns the address of your account and how much space is left.</li>
+  </ul>
+  <p>The script needs this one too, and two more:</p>
+  <ul>
     <li><b>Connect to an external service.</b> The script fetches the file from its link, and hands it to OneDrive if you choose that.</li>
     <li><b>Allow this application to run when you are not present.</b> The script goes on while your computer is off. When nothing is left to do, it stops running.</li>
   </ul>
-  <p>In OneDrive, Ferry may use only its own folder, Apps/Ferry.</p>
-  <p>The extension sees the address, the name and the size of each download that begins, so that it can ask you where the file should go. It sends the address, the name and the type to the script only if you choose a drive, for this file or for all downloads. It does not read the pages that you visit.</p>
+  <p>In OneDrive, Ferry may use only its own folder, Apps/Ferry. It also learns the name of your account there.</p>
+  <p>The extension sees the address, the name and the size of each download that begins, so that it can ask you where the file should go. If Google does the work, it sends the address, the name and the type to the script, but only if you choose a drive, for this file or for all downloads. It does not read the pages that you visit.</p>
   <p>Behind its icon, Ferry also shows the downloads of the last week on this computer. It reads this list from the browser each time and neither stores nor sends it.</p>
-  <p>If you turn on “Faster downloads to this computer”, the browser gives Ferry the permission to read and change your data on all sites, because it has no smaller permission for this. Ferry uses it only to fetch a file that you have begun to download, in several parts at once and from its own site. That site gets the same cookies as from the browser. The parts stay on your computer, and Ferry deletes them once the file is complete. Ferry reads no pages. If you turn this off again, Ferry stops using the permission. You can also take it back in the browser, in the details of the extension under “Site access”.</p>
+  <p>When you connect a drive or turn on “Faster downloads to this computer”, the browser gives Ferry the permission to read and change your data on all sites, because it has no smaller permission for this. Ferry uses it only to fetch a file that you have begun to download, from its own site, and to hand it over to your drive if you want it there. The site gets the same cookies as from the browser. Ferry reads no pages. You can take this permission back in the browser, in the details of the extension under “Site access”.</p>
   <p>Other download managers can take a download before Ferry sees it. If you let Ferry look for them, the browser asks you for the permission to manage your extensions. Ferry then shows those download managers in its settings, and turns one off or on only when you click its button. It neither stores nor sends the list.</p>
 
   <h2>Who gets your data</h2>
@@ -67,15 +71,16 @@ main code { font-family: ui-monospace, Consolas, monospace; font-size: .92em; }
 
   <h2>How to remove everything</h2>
   <ul>
-    <li>If you use “Connect Google”, press “Disconnect” in the settings of the extension. The script then stops, deletes its list and gives the permission back. You can also take the permission back in your <a href="https://myaccount.google.com/connections">Google Account</a>.</li>
+    <li>If Google does the work, press “Turn off” there in the settings of the extension. The script then stops, deletes its list and gives the permission back.</li>
+    <li>Press “Disconnect” for each drive. This browser then forgets the account and the login.</li>
+    <li>Take the permission of Ferry back in your <a href="https://myaccount.google.com/connections">Google Account</a> and in the <a href="https://account.live.com/consent/Manage">list of apps</a> of your Microsoft account.</li>
     <li>If you use a script of your own, delete the project “Ferry” in <a href="https://script.google.com/home">Apps Script</a>, and the folder <code>.ferry</code> in the home folder of your computer.</li>
-    <li>If you connected OneDrive, press “Sign out” in the settings, and take the permission back in the <a href="https://account.live.com/consent/Manage">list of apps</a> of your Microsoft account.</li>
     <li>Then remove the extension from the browser. The browser deletes what it has stored.</li>
   </ul>
   <p>The files in your drives stay there until you delete them.</p>
 
-  <h2>Questions</h2>
-  <p>Write to <a href="mailto:massnacreator1322@gmail.com">massnacreator1322@gmail.com</a>. The whole code is on <a href="https://github.com/massna-ijaz/ferry">GitHub</a>, so you can check all of this.</p>
+  <h2 id="questions">Questions</h2>
+  <p>Write to <a href="mailto:massnacreator1322@gmail.com">massnacreator1322@gmail.com</a>.</p>
   <p>Last change: 31 December 2026</p>
 </main>
 </body>

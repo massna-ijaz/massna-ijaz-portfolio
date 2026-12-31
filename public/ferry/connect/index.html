@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Ferry</title>
+<script>
+// After the sign-in, Google sends the browser to this page: https://massnaijaz.xyz/ferry/connect/
+// It hands the answer over to the extension that asked for it, and to nobody else. The answer stays behind the # of the address, so it never leaves the browser.
+const FERRY = [
+  'gjhknjfjckamfdnagmlmmkgacomebpji', // installed from a folder
+  'dbnahgjkkpgkdmnjecpgfbfmjgekalfj', // Chrome Web Store
+  'dmeafcdchjldbcpdflimjopibmpiiijb', // Microsoft Edge Add-ons
+];
+const answer = location.hash.slice(1), [id] = (new URLSearchParams(answer).get('state') ?? '').split('.');
+history.replaceState(null, '', location.pathname);
+if (FERRY.includes(id)) location.replace(`https://${id}.chromiumapp.org/#${answer}`);
+</script>
+<style>
+:root { color-scheme: light dark; }
+body { display: grid; place-content: center; min-height: 90vh; margin: 0; padding: 24px; font: 18px/1.5 system-ui, sans-serif; color: light-dark(#2b0f0a, #f6e7d2); background: light-dark(#fffaf3, #1d1210); }
+h1 { margin: 0; font-size: 34px; line-height: 1.2; }
+p { margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<h1>Ferry</h1>
+<p>You can close this page and go back to the extension.</p>
+</body>
+</html>
